@@ -1,0 +1,473 @@
+#!/usr/bin/env python3
+"""Reproducible collection for Parallel Processing HW1. Resume-safe and hardware-aware.
+
+Never generates invented values. Every measurement creates a raw log and CSV record.
+"""
+from __future__ import annotations
+import argparse
+import csv
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from statistics import median
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA, PERF, HW, FIG, ANALYSIS = [ROOT / x for x in ('data', 'data/perf', 'hardware', 'figures', 'analysis')]
+BIN = ROOT / 'src/benchmark'
+BIN_NOPAUSE = ROOT / 'src/benchmark_nopause'
+FIELDS = {
+ 'main': ['lock','N','F','run','time_s','ops_min','ops_max','ok','W','C','iters','total','hist_sum','expected_total','expected_hist','max_score','csw','task_clock_ms','region_csw','region_task_clock_ms','perf_csw','perf_task_clock_ms','cycles','instructions','cache_misses','ipc','status','counter_source','perf_events'],
+ 'serial': ['F','run','time_s','W','C','iters','total','hist_sum','max_score','csw','task_clock_ms','region_csw','region_task_clock_ms','perf_csw','perf_task_clock_ms','status','counter_source'],
+ 'calibration': ['F_target','W','C','private_s','shared_s','F_measured','count','repeats'],
+ 'race': ['F','C','N','run','time_s','expected_total','actual_total','expected_hist','actual_hist','total_pct_error','hist_pct_error','ok','status'],
+ 'peterson': ['variant','run','iterations','expected','actual','ok','time_s','status'],
+ 'fairness': ['lock','N','run','time_s','total','min','max','ratio','jain','transitions','csw','task_clock_ms','region_csw','region_task_clock_ms','perf_csw','perf_task_clock_ms','counts','status','counter_source'],
+ 'handoff': ['lock','placement','cpu0','cpu1','observed_cpu0','observed_cpu1','observed_end0','observed_end1','run','time_s','total','transitions','ns_per_acquisition','ns_per_transition','csw','task_clock_ms','region_csw','region_task_clock_ms','perf_csw','perf_task_clock_ms','cache_misses','status','counter_source'],
+ 'false_sharing': ['placement','N','run','iterations_per_thread','time_s','line_bytes','csw','task_clock_ms','region_csw','region_task_clock_ms','perf_csw','perf_task_clock_ms','cache_misses','ok','status','counter_source'],
+ 'pause': ['pause','N','F','run','time_s','ok','csw','task_clock_ms','region_csw','region_task_clock_ms','perf_csw','perf_task_clock_ms','status','counter_source'],
+}
+
+
+def cmdout(args, timeout=10):
+    try:
+        p = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+        return p.stdout + ('\nSTDERR:\n'+p.stderr if p.stderr else '')
+    except Exception as exc:
+        return f'Unavailable: {exc}'
+
+
+def parse_result(raw):
+    for line in raw.splitlines():
+        if not line.startswith('RESULT '):
+            continue
+        result = {}
+        for token in line.split()[1:]:
+            if '=' not in token:
+                continue
+            k,v = token.split('=',1)
+            try:
+                result[k] = float(v) if re.search(r'[.eE]',v) and re.fullmatch(r'[+\-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+\-]?\d+)?',v) else int(v)
+            except ValueError:
+                result[k] = v
+        return result
+    return {}
+
+
+def parse_perf(raw):
+    result = {}
+    for line in raw.splitlines():
+        pieces = line.split(',')
+        if len(pieces) < 3:
+            continue
+        value, event = pieces[0].strip(), pieces[2].strip().split(':',1)[0]
+        try:
+            n = float(value.replace(' ',''))
+        except ValueError:
+            continue
+        key = {'context-switches':'csw','task-clock':'task_clock_ms','cycles':'cycles',
+               'instructions':'instructions','cache-misses':'cache_misses'}.get(event)
+        if key:
+            result[key] = int(n) if key in ('csw','cycles','instructions','cache_misses') else n
+    if result.get('cycles',0)>0 and result.get('instructions') is not None:
+        result['ipc'] = result['instructions']/result['cycles']
+    return result
+
+
+def process_call(args, timeout):
+    """Kill entire process group on timeout; prevents orphaned perf child/spinlocks."""
+    started = time.monotonic()
+    env=os.environ.copy(); env['LC_ALL']='C'
+    p = subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         text=True, errors='replace', start_new_session=True,env=env)
+    try:
+        stdout,stderr = p.communicate(timeout=timeout)
+        return stdout,stderr,p.returncode,'completed',time.monotonic()-started
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(p.pid,signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        stdout,stderr = p.communicate()
+        return stdout,stderr,-9,'timeout',time.monotonic()-started
+
+
+def perf_probe():
+    events = ('task-clock','context-switches','cycles','instructions','cache-misses')
+    text=[]
+    allowed=[]
+    if not shutil.which('perf'):
+        return [],'perf not installed\n'
+    for ev in events:
+        try:
+            p = subprocess.run(['perf','stat','-x,','-e',ev,'--','true'], capture_output=True, text=True, timeout=12)
+            # perf may exit successfully but emit <not supported> or <not counted>.
+            works = p.returncode == 0 and '<not supported>' not in p.stderr.lower() and '<not counted>' not in p.stderr.lower()
+            text.append(f'{ev}: {"available" if works else "unavailable"}; exit={p.returncode}\n{p.stderr}\n')
+            if works:
+                allowed.append(ev)
+        except Exception as exc:
+            text.append(f'{ev}: unavailable ({exc})\n')
+    # Need both required scheduling events. Partial event sets are still useful if permitted.
+    return allowed,'\n'.join(text)
+
+
+def affinity_and_quota():
+    cpus = sorted(os.sched_getaffinity(0))
+    if not cpus:
+        raise RuntimeError('No accessible CPU ids')
+    quota = None
+    try:
+        a,b = (Path('/sys/fs/cgroup/cpu.max').read_text()).split()
+        if a != 'max':
+            quota = float(a)/float(b)
+    except (OSError,ValueError):
+        pass
+    h = len(cpus)
+    if quota is not None:
+        h = min(h,max(1,int(math.floor(quota))))
+    if os.getenv('HW1_H'):
+        h = int(os.environ['HW1_H'])
+    if h<4 or h>len(cpus):
+        raise RuntimeError(f'H={h} invalid: need >=4 and <= {len(cpus)} CPU ids in the taskset affinity mask')
+    if 2*h > 512:
+        raise RuntimeError('2H exceeds MAX_THREADS in benchmark.c')
+    return cpus[:h],cpus,quota
+
+
+def physical_placements(cpus):
+    """Visible Linux CPU/CORE/SOCKET topology; identity should be verified on bare metal."""
+    raw = cmdout(['lscpu','-e=CPU,CORE,SOCKET,ONLINE'])
+    topo={}
+    for line in raw.splitlines():
+        if line.startswith('#'):
+            continue
+        parts=line.split()
+        if len(parts)<3:
+            continue
+        try:
+            cpu,core,sock=map(int,parts[:3])
+            if cpu in cpus:
+                topo[cpu]=(core,sock)
+        except ValueError:
+            continue
+    pairs={}
+    for ii,a in enumerate(cpus):
+        for b in cpus[ii+1:]:
+            if a not in topo or b not in topo:
+                continue
+            co_a,so_a=topo[a];co_b,so_b=topo[b]
+            place=('smt_siblings' if so_a==so_b and co_a==co_b
+                   else 'same_socket' if so_a==so_b and co_a!=co_b
+                   else 'different_socket' if so_a!=so_b else None)
+            if place and place not in pairs:
+                pairs[place]=(a,b)
+    # For unpinned, the runner does not request affinity inside either worker.
+    return [(name,*pair) for name,pair in pairs.items()] + [('unpinned',-1,-1)]
+
+
+class Suite:
+    def __init__(self,mode):
+        self.mode=mode
+        for folder in (DATA,PERF,HW,FIG,ANALYSIS):
+            folder.mkdir(parents=True,exist_ok=True)
+        self.selected,self.accessible,self.quota = affinity_and_quota()
+        self.H = len(self.selected)
+        self.mask = ','.join(str(x) for x in self.selected)
+        self.prefix = ['taskset','-c',self.mask] if shutil.which('taskset') else []
+        self.events,self.perf_report=perf_probe()
+        self.counter_source='perf' if 'task-clock' in self.events and 'context-switches' in self.events else 'getrusage_fallback'
+        (HW/'perf_probe.txt').write_text(self.perf_report,encoding='utf-8')
+        desc = {'lscpu.txt':['lscpu'], 'lscpu-e.txt':['lscpu','-e'],
+                'lscpu-extended.txt':['lscpu','-e=CPU,CORE,SOCKET,NODE,MAXMHZ,ONLINE'],
+                'nproc.txt':['nproc'], 'governor.txt':['bash','-lc','cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor 2>&1 || true'],
+                'cpuinfo.txt':['bash','-lc','cat /proc/cpuinfo'],
+                'cache_linesize.txt':['bash','-lc','getconf LEVEL1_DCACHE_LINESIZE'],
+                'taskset-mask.txt':['taskset','-pc',str(os.getpid())],
+                'uname.txt':['uname','-a']}
+        for filename,command in desc.items():
+            (HW/filename).write_text(cmdout(command)+'\n',encoding='utf-8')
+        pred = ROOT/'PREDICTIONS.md'
+        if self.mode=='FULL':
+            if not pred.exists() or len(pred.read_text(encoding='utf-8').strip())<250 or '[Your prediction' in pred.read_text(encoding='utf-8') or '[fill in]' in pred.read_text(encoding='utf-8'):
+                raise RuntimeError('Write PREDICTIONS.md first (at least one paragraph per lock), BEFORE Task 4. Never edit it after starting FULL.')
+        self.pred_hash=hashlib.sha256(pred.read_bytes()).hexdigest() if pred.exists() else None
+        self.source_hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [BIN.with_suffix('.c'),ROOT/'src/run_experiments.py',ROOT/'Makefile']}
+        self.metadata_path=DATA/'metadata.json'
+        if self.metadata_path.exists():
+            self.metadata=json.loads(self.metadata_path.read_text())
+            if self.metadata.get('mode')!=mode or self.metadata.get('used_cpu_numbers')!=self.selected or self.metadata.get('predictions_sha256')!=self.pred_hash or self.metadata.get('source_sha256')!=self.source_hashes:
+                raise RuntimeError('Existing output belongs to a DIFFERENT run/mask/predictions. Archive it and remove data/* before starting over; do not mix measurements.')
+        else:
+            self.metadata=dict(started_local=time.strftime('%Y-%m-%d %H:%M:%S %z'),mode=mode,
+                H=self.H,used_cpu_numbers=self.selected,accessible_cpu_numbers=self.accessible,
+                cgroup_quota_cpus=self.quota,cpu_mask=self.mask,predictions_sha256=self.pred_hash,source_sha256=self.source_hashes,
+                perf_events=self.events,counter_source=self.counter_source,
+                platform='Linux',timeout_parallel_region_s=60,
+                run_notice='FULL follows assignment settings; QUICK is testing only, not for report submission')
+            self.metadata_path.write_text(json.dumps(self.metadata,indent=2)+'\n')
+        self.rows={}
+        for name,fields in FIELDS.items():
+            fpath=DATA/(name+'.csv')
+            if fpath.exists():
+                with open(fpath,newline='') as fh:
+                    self.rows[name]=list(csv.DictReader(fh))
+            else:
+                self.rows[name]=[]
+        self.repeat=3
+        self.cal_count=350_000 if mode=='FULL' else 80_000
+        self.target_serial=3.0 if mode=='FULL' else .10
+        self.ref_grace=15
+
+    def save(self,name):
+        path=DATA/(name+'.csv')
+        tmp=path.with_suffix('.tmp')
+        with tmp.open('w',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=FIELDS[name],extrasaction='ignore')
+            writer.writeheader()
+            writer.writerows(self.rows[name])
+        tmp.replace(path)
+
+    def has(self,name, **selectors):
+        for row in self.rows[name]:
+            if all(str(row.get(k))==str(v) for k,v in selectors.items()):
+                return row
+        return None
+
+    def add(self,name,row):
+        self.rows[name].append(row)
+        self.save(name)
+
+    def run(self,mode,tag,opts,timeout=60,use_perf=True,binary=BIN):
+        cmd=self.prefix+[str(binary),'--mode',mode]+list(map(str,opts))
+        perf_used=use_perf and len(self.events)>0
+        full_cmd=(['perf','stat','-x,','-e',','.join(self.events),'--']+cmd) if perf_used else cmd
+        out,err,rc,proc_status,wall=process_call(full_cmd,timeout)
+        parsed=parse_result(out)
+        perf_values=parse_perf(err) if perf_used else {}
+        source=('perf' if perf_used and 'task_clock_ms' in perf_values and 'csw' in perf_values else ('perf_partial_getrusage_fallback' if perf_values else 'getrusage_fallback'))
+        # Kernel permissions or a runtime perf failure must not invalidate the experiment.
+        # Preserve the failed attempt, then retry the verified program directly.
+        if perf_used and proc_status=='completed' and rc!=0 and not parsed:
+            oldcmd=full_cmd;olderr=err
+            out,err,rc,proc_status,wall=process_call(cmd,timeout)
+            parsed=parse_result(out)
+            perf_values={}
+            source='getrusage_fallback'
+            err='PERF ATTEMPT FAILED AND WAS RETRIED WITHOUT PERF:\n'+olderr+'\nRETRY STDERR:\n'+err
+            full_cmd=cmd
+        result={**parsed,**perf_values}
+        # Keep both the internal timed-region getrusage values and whole-process perf counters.
+        result.update(region_csw=parsed.get('csw'),region_task_clock_ms=parsed.get('task_clock_ms'),
+                      perf_csw=perf_values.get('csw'),perf_task_clock_ms=perf_values.get('task_clock_ms'))
+        if proc_status=='timeout' or (mode=='bench' and result.get('time_s',0)>60):
+            status='timeout'
+        elif rc==0:
+            status='ok'
+        elif parsed:
+            status='incorrect'
+        else:
+            status=f'error_exit_{rc}'
+        result.update(status=status,counter_source=source,perf_events=','.join(self.events) if source=='perf' else '')
+        log=(f'TIMESTAMP: {time.strftime("%Y-%m-%d %H:%M:%S %z")}\n'
+             f'COMMAND: {" ".join(map(str,full_cmd))}\nSTATUS: {status}\nRETURN_CODE: {rc}\n'
+             f'PROCESS_WALL_S: {wall:.6f}\nCOUNTER_SOURCE: {source}\n'
+             'NOTE: perf stat covers whole process including setup/verification, not only its timed parallel region.\n'
+             f'STDOUT:\n{out}\nSTDERR / PERF:\n{err}\n')
+        (PERF/(tag+'.txt')).write_text(log,encoding='utf-8')
+        return result
+
+    def run_once(self,name,selectors,mode,tag,opts,timeout=60,use_perf=True,binary=BIN,extra=None):
+        prev=self.has(name,**selectors)
+        if prev is not None:
+            return prev
+        rec=self.run(mode,tag,opts,timeout=timeout,use_perf=use_perf,binary=binary)
+        record={**rec,**selectors,**(extra or {})}
+        self.add(name,record)
+        return record
+
+    def calibrate(self):
+        settings_file=DATA/'settings.json'
+        settings=json.loads(settings_file.read_text()) if settings_file.exists() else {}
+        for F in (.5,.1):
+            if str(F) in settings:
+                continue
+            # An interrupted calibration can have a row but not persisted final settings.
+            self.rows['calibration']=[x for x in self.rows['calibration'] if str(x.get('F_target'))!=str(F)]
+            self.save('calibration')
+            starter=self.run('calibrate',f'calib_F{F}_starter',['--W',1,'--C',64,'--count',self.cal_count],timeout=60,use_perf=False)
+            if starter['status']!='ok':
+                raise RuntimeError('Cannot calibrate; inspect data/perf/calib... log')
+            a=starter['private_s'];b=starter['shared_s']
+            rough=max(1,int(round(b*(1-F)/(F*max(a,1e-12)))))
+            candidate={1,2,3,rough}
+            candidate.update(max(1,int(round(rough*scale))) for scale in (.5,.67,.8,1.0,1.2,1.5,2.0))
+            candidate.update(range(max(1,rough-3),rough+4))
+            # Calibrate every candidate at the EXACT W; use three repetitions for noisy hosts.
+            samples=[]
+            for W in sorted(x for x in candidate if 1<=x<=512):
+                trials=[]
+                for rep in range(1,4):
+                    r=self.run('calibrate',f'calib_F{F}_W{W}_r{rep}',
+                               ['--W',W,'--C',64,'--count',self.cal_count],timeout=60,use_perf=False)
+                    if r['status']=='ok' and r.get('F_measured') is not None:
+                        trials.append(r)
+                if trials:
+                    samples.append({'W':W,'private_s':median(float(x['private_s']) for x in trials),
+                          'shared_s':median(float(x['shared_s']) for x in trials),
+                          'F_measured':median(float(x['F_measured']) for x in trials),
+                          'n':len(trials)})
+            if not samples:
+                raise RuntimeError('No valid calibration measurements')
+            chosen=min(samples,key=lambda x:abs(x['F_measured']-F))
+            self.add('calibration',dict(F_target=F,W=chosen['W'],C=64,
+                private_s=chosen['private_s'],shared_s=chosen['shared_s'],
+                F_measured=chosen['F_measured'],count=self.cal_count,repeats=chosen['n']))
+            measured=chosen['F_measured']
+            print(f'F target {F}, W={chosen["W"]}, measured F={measured:.4f}',flush=True)
+            if self.mode=='FULL' and abs(measured-F)>.05:
+                raise RuntimeError(f'Calibration F={F}: best measured {measured:.4f} is outside tolerance ±0.05. '
+                    'Do NOT claim compliance. Re-test on a quiet machine; supplied C=64 and integer W may prevent exact targeting on this CPU.')
+            pilot_iters=150_000
+            pilot=self.run('bench',f'pilot_serial_F{F}',
+                  ['--lock','serial','--threads',1,'--W',chosen['W'],'--C',64,'--iters',pilot_iters],timeout=60,use_perf=False)
+            if pilot['status']!='ok':
+                raise RuntimeError('Pilot serial benchmark failed')
+            n=max(10000,int(math.ceil(self.target_serial/max(1e-9,pilot['time_s'])*pilot_iters*1.12)))
+            for attempt in range(5):
+                r=self.run('bench',f'pilot_serial_adjust_F{F}_r{attempt}',
+                   ['--lock','serial','--threads',1,'--W',chosen['W'],'--C',64,'--iters',n],timeout=60,use_perf=False)
+                if r['status']!='ok':
+                    raise RuntimeError('Pilot serial calibration failed')
+                if r['time_s']>=self.target_serial:
+                    break
+                n=int(math.ceil(n*1.25*self.target_serial/max(r['time_s'],1e-7)))
+            settings[str(F)]={'W':chosen['W'],'C':64,'iters':n,'calibrated_F':measured,'pilot_serial_s':r['time_s']}
+            print('Serial settings:',F,settings[str(F)],flush=True)
+            settings_file.write_text(json.dumps(settings,indent=2)+'\n')
+        return settings
+
+    def baseline_and_race(self,settings):
+        for F in (.5,.1):
+            s=settings[str(F)]
+            for rep in (1,2,3):
+                r=self.run_once('serial',dict(F=F,run=rep),'bench',f'serial_F{F}_r{rep}',
+                     ['--lock','serial','--threads',1,'--W',s['W'],'--C',64,'--iters',s['iters']],timeout=60+self.ref_grace)
+                if self.mode=='FULL' and r.get('status')=='ok' and float(r.get('time_s') or 0)<2:
+                    print('COMPLIANCE WARNING: serial baseline <2 seconds; must rerun entire F with larger TOTAL_ITERS.',flush=True)
+            for N in sorted(set([2,4,self.H])):
+                for C in ((64,16) if F==.5 else (64,)):
+                    for rep in (1,2,3):
+                        selectors=dict(F=F,C=C,N=N,run=rep)
+                        if self.has('race',**selectors):
+                            continue
+                        r=self.run('bench',f'race_F{F}_C{C}_N{N}_r{rep}',
+                            ['--lock','nolock','--threads',N,'--W',s['W'],'--C',C,'--iters',s['iters']],
+                            timeout=60+self.ref_grace,use_perf=False)
+                        et=r.get('expected_total');at=r.get('total')
+                        eh=r.get('expected_hist');ah=r.get('hist_sum')
+                        self.add('race',{**selectors,'time_s':r.get('time_s'),
+                            'expected_total':et,'actual_total':at,'expected_hist':eh,'actual_hist':ah,
+                            'total_pct_error':100*(et-at)/et if et and at is not None else None,
+                            'hist_pct_error':100*(eh-ah)/eh if eh and ah is not None else None,
+                            'ok':r.get('ok',0),'status':r['status']})
+
+    def peterson(self):
+        it=1_000_000 if self.mode=='FULL' else 50_000
+        for variant in ('plain','volatile','seq_cst'):
+            for rep in range(1,11):
+                self.run_once('peterson',dict(variant=variant,run=rep),
+                    'peterson',f'peterson_{variant}_r{rep}',
+                    ['--variant',variant,'--iters',it],timeout=10 if self.mode=='FULL' else 3,
+                    use_perf=False,extra={'iterations':it,'expected':2*it})
+            print('Peterson',variant,'complete',flush=True)
+
+    def main_sweep(self,settings):
+        counts=sorted(set([1,2,4,8,self.H,2*self.H]))
+        for F in (.5,.1):
+            s=settings[str(F)]
+            for lock in ('tas','ttas','backoff','ticket','mutex'):
+                for N in counts:
+                    for rep in (1,2,3):
+                        self.run_once('main',dict(lock=lock,N=N,F=F,run=rep),
+                            'bench',f'main_F{F}_{lock}_N{N}_r{rep}',
+                            ['--lock',lock,'--threads',N,'--W',s['W'],'--C',64,'--iters',s['iters']],
+                            timeout=60+self.ref_grace)
+                print('Main complete:',F,lock,flush=True)
+
+    def fairness_pause(self,settings):
+        for lock in ('tas','ttas','backoff','ticket','mutex'):
+            for N in sorted(set((self.H,2*self.H))):
+                for rep in (1,2,3):
+                    self.run_once('fairness',dict(lock=lock,N=N,run=rep),
+                        'fair',f'fair_{lock}_N{N}_r{rep}',
+                        ['--lock',lock,'--threads',N,'--C',64,'--seconds',1],timeout=18)
+        s=settings['0.1']
+        for pause,binary in [('on',BIN),('off',BIN_NOPAUSE)]:
+            for N in (self.H,2*self.H):
+                for rep in (1,2,3):
+                    self.run_once('pause',dict(pause=pause,N=N,F=.1,run=rep),
+                        'bench',f'pause_{pause}_N{N}_r{rep}',
+                        ['--lock','ttas','--threads',N,'--W',s['W'],'--C',64,'--iters',s['iters']],
+                        timeout=60+self.ref_grace,binary=binary)
+
+    def cache(self):
+        placements=physical_placements(self.selected)
+        available={p[0] for p in placements}
+        self.metadata['placement_available']=sorted(available)
+        self.metadata['placement_unavailable']=[p for p in ('smt_siblings','same_socket','different_socket') if p not in available]
+        self.metadata_path.write_text(json.dumps(self.metadata,indent=2)+'\n')
+        for placement,cpu0,cpu1 in placements:
+            for rep in (1,2,3):
+                selectors=dict(placement=placement,run=rep)
+                if self.has('handoff',**selectors):
+                    continue
+                r=self.run('handoff',f'handoff_{placement}_r{rep}',
+                     ['--lock','ticket','--threads',2,'--C',0,'--seconds',1,'--cpu0',cpu0,'--cpu1',cpu1],timeout=18)
+                total=r.get('total',0);transitions=r.get('transitions',0)
+                self.add('handoff',{**r,**selectors,'lock':'ticket','cpu0':cpu0,'cpu1':cpu1,
+                    'ns_per_acquisition':1e9*r['time_s']/total if total and 'time_s' in r else None,
+                    'ns_per_transition':1e9*r['time_s']/transitions if transitions and 'time_s' in r else None})
+        for N in sorted(set((2,4,self.H))):
+            for padded,name in ((0,'packed'),(1,'padded')):
+                for rep in (1,2,3):
+                    self.run_once('false_sharing',dict(placement=name,N=N,run=rep),
+                         'false_sharing',f'false_{name}_N{N}_r{rep}',
+                         ['--threads',N,'--padded',padded,'--iters',80_000_000 if self.mode=='FULL' else 2_000_000],timeout=60)
+
+    def finalize(self):
+        self.metadata['finished_local']=time.strftime('%Y-%m-%d %H:%M:%S %z')
+        self.metadata_path.write_text(json.dumps(self.metadata,indent=2)+'\n')
+        print('\nData collection complete. Next: make plots; make asm; make validate; make collect',flush=True)
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    group=parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--full',action='store_true')
+    group.add_argument('--quick',action='store_true')
+    args=parser.parse_args()
+    suite=Suite('FULL' if args.full else 'QUICK')
+    print(f'Mode={suite.mode}, H={suite.H}, CPUs={suite.selected}, perf events={suite.events}',flush=True)
+    settings=suite.calibrate()
+    suite.baseline_and_race(settings)
+    suite.peterson()
+    # Before this step PREDICTIONS.md already exists, hashed into metadata and must not be edited.
+    suite.main_sweep(settings)
+    suite.fairness_pause(settings)
+    suite.cache()
+    suite.finalize()
+
+
+if __name__=='__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit('Interrupted. Resume safely with the same make sweep command.')
