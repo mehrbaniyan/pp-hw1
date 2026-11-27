@@ -15,6 +15,7 @@ __pycache__/
 /figures/**/*.png
 /figures/**/*.svg
 /corrected_sweep_results/
+/original_protocol_runs/
 /compliance_followup_results/*.zip
 /compliance_followup_results/*/logs/
 /compliance_followup_results/*/commands.jsonl

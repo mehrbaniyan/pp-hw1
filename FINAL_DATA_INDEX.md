@@ -2040,12 +2040,22 @@ Original collected archive (verified 100% identical and moved to external archiv
 - `figures/diagnostics/diag_race.svg`
 - `figures/diagnostics/diagnostic_figure_values.csv`
 
+## Compliance Follow-Up & Reconstructed Plotting Artifacts (2026-11-27)
+
+- `compliance_followup_results/20261127_174334_464065.zip`: Complete 63-trial measurement-protocol compliance follow-up archive (6 calibration, 27 no-lock race, 30 corrected 3-party-barrier Peterson trials; Stage-1 build `benchmark_corrected.c` SHA-256 `94316a347c922f7672d491bfd473c663fb20d33c51949273c562233f652aebfc`).
+- `compliance_followup_results/20261127_174334_464065/`: Tracked summary CSVs (`all_trials.csv`, `calibration.csv`, `race.csv`, `peterson.csv`), `VALIDATION.json`, `metadata.json`, `build/compile.log`, `build/source_hashes.json`, and `environment/`.
+- `figures/compliance_followup/verification_figure_values.csv`: Numerical values plotted by `extra_experiments/plot_compliance_followup.py` (`verification_race.{png,svg}` and `verification_peterson.{png,svg}`).
+- `fairness_followup_results/20261127_024628_774399.zip`: Fairness & hand-off control archive (`120/120` passing runs); plotted via reconstructed `extra_experiments/plot_fairness_followup.py` (original script unavailable).
+- `timeout_followup_results/20261127_161756_881417.zip`: Six 60-second `SIGALRM` timed-region timeout verification runs for `ticket` lock at `N=16`.
+
+## Finalized Full-Sweep Implementation (Pending Manual Execution)
+
+- `src/final_sweep_clean.patch` (`4b737703...`, applied onto Stage-1 `compliance_measurement.patch` -> `benchmark_final.c` `11c8afa3...`) removes `fair_previous`/`handoff_transitions` bookkeeping and adds post-timer shared-state verification (`total`, `hist[0..63]`, `max_score`).
+- Future `make sweep` outputs write into isolated `corrected_sweep_results/final_full_<timestamp>/` directories (`282` ordinary trials + calibration/pilot logs); results are pending manual post-review execution.
+- Original unpatched protocol can be reproduced safely into `original_protocol_runs/orig_full_<timestamp>/` via `make sweep-original` without touching `main_sweep_20261127/` or `overnight_run_20261124_010912/`.
+
 ## Additional submission-review files
 
 - `figures/main_sweep_20261127/calibration_candidates.csv`: candidate F values extracted from original calibration logs, including source log filename.
-- `extra_experiments/fairness_followup.py`: separate checked fairness and hand-off runner (not measured).
-- `docs/VALIDATION.md (and archived FAIRNESS_FOLLOWUP.md)`: protocol, commands and expected evidence.
-- `fairness_followup_results/`: generated locally only after user runs the follow-up.
-
-- `timeout_followup_results/20261127_161756_881417.zip`: six 60-second `SIGALRM` timed-region timeout verification runs for ticket lock at N=16.
-- Note on missing follow-up plotter: `extra_experiments/plot_fairness_followup.py` and `figures/fairness_followup/` are not present on disk; Figures D8–D10 exist embedded in `Report.docx` alongside the raw/median data in `fairness_followup_results/20261127_024628_774399.zip`.
+- `extra_experiments/fairness_followup.py`: fairness & hand-off follow-up runner (`120/120` captured in `fairness_followup_results/20261127_024628_774399.zip`).
+- `docs/VALIDATION.md`: consolidated validation rules, three build generations, checksums (`Report.pdf` SHA-256 `d4f16604...`), and platform limitations.

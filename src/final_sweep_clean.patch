@@ -1,0 +1,92 @@
+--- benchmark_corrected.c
++++ benchmark_final.c
+@@ -191,7 +191,7 @@
+ static void region_timeout_handler(int signo) {
+     (void)signo;
+     static const char msg[] = "PARALLEL_TIMEOUT: SIGALRM (60 s timed-region limit)\n";
+-    (void)write(STDERR_FILENO, msg, sizeof(msg)-1);
++    if (write(STDERR_FILENO, msg, sizeof(msg)-1) < 0) {}
+     _exit(124);
+ }
+ static void install_region_alarm(void) {
+@@ -369,16 +369,12 @@
+ }
+ static atomic_bool fair_stop;
+ static shared_t fair_shared;
+-static atomic_int fair_previous;
+-static atomic_uint_fast64_t handoff_transitions;
+ static void *fair_worker(void *ptr) {
+     thread_arg *a=ptr;sync_start(a);
+     while(!atomic_load_explicit(&fair_stop,memory_order_relaxed)) {
+         lock_take(lock_type);
+         if (C == 0) fair_shared.total++;  /* true one-increment handoff CS */
+         else shared_work(&fair_shared,(uint64_t)a->tid+12345,C);
+-        if(atomic_exchange_explicit(&fair_previous,a->tid,memory_order_relaxed)!=a->tid)
+-            atomic_fetch_add_explicit(&handoff_transitions,1,memory_order_relaxed);
+         lock_drop(lock_type);
+         ++a->count;
+     }
+@@ -389,7 +385,6 @@
+     install_region_alarm();
+     memset(&fair_shared,0,sizeof(fair_shared));
+     locks_init(); atomic_store(&fair_stop,false);
+-    atomic_store(&fair_previous,-1);atomic_store(&handoff_transitions,0);
+     pthread_barrier_init(&ready_barrier,NULL,(unsigned)N+1);
+     atomic_store(&go_signal,false);
+     pthread_t *threads=calloc((size_t)N,sizeof(*threads));
+@@ -423,14 +418,40 @@
+         sum += x;
+         sumsq += (long double)x*x;
+     }
++    /* Reconstruct expected shared state from per-thread acquisition counts outside the timer and SIGALRM. */
++    shared_t expected = {0};
++    for (int i = 0; i < N; ++i) {
++        uint64_t n = args[i].count;
++        if (n == 0) continue;
++        shared_t one = {0};
++        if (C == 0) one.total = 1;
++        else shared_work(&one, (uint64_t)i + 12345, C);
++        expected.total += one.total * n;
++        for (int j = 0; j < NBUCKETS; ++j)
++            expected.hist[j] += one.hist[j] * n;
++        if (one.max_score > expected.max_score)
++            expected.max_score = one.max_score;
++    }
++    int ok = (fair_shared.total == expected.total &&
++              fair_shared.max_score == expected.max_score &&
++              expected.total == sum);
++    uint64_t hist_sum = 0, expected_hist = 0;
++    for (int j = 0; j < NBUCKETS; ++j) {
++        if (fair_shared.hist[j] != expected.hist[j]) ok = 0;
++        hist_sum += fair_shared.hist[j];
++        expected_hist += expected.hist[j];
++    }
+     long double jain=(sum>0)?(long double)sum*sum/((long double)N*sumsq):0;
+-    printf("RESULT mode=%s lock=%s N=%d C=%d time_s=%.9f total=%" PRIu64 " min=%" PRIu64 " max=%" PRIu64 " ratio=%.9Lf jain=%.9Lf transitions=%" PRIuFAST64 " csw=%lld task_clock_ms=%.5f cpu0=%d cpu1=%d observed_cpu0=%d observed_cpu1=%d observed_end0=%d observed_end1=%d counts=",
+-       cpu0!=-2?"fair":"fair",lock_type==L_TAS?"tas":lock_type==L_TTAS?"ttas":lock_type==L_BACKOFF?"backoff":lock_type==L_TICKET?"ticket":"mutex",
+-       N,C,elapsed,sum,min,max,min?(long double)max/min:INFINITY,jain,atomic_load(&handoff_transitions),csw(&after)-csw(&before),cpu_ms(&after)-cpu_ms(&before),cpu0,cpu1,args[0].observed_start,N>1?args[1].observed_start:-1,args[0].observed_end,N>1?args[1].observed_end:-1);
++    printf("RESULT mode=%s lock=%s N=%d C=%d time_s=%.9f total=%" PRIu64 " min=%" PRIu64 " max=%" PRIu64 " ratio=%.9Lf jain=%.9Lf expected_total=%" PRIu64 " actual_total=%" PRIu64 " expected_hist=%" PRIu64 " actual_hist=%" PRIu64 " max_score=%" PRIu64 " expected_max=%" PRIu64 " ok=%d csw=%lld nvcsw=%lld nivcsw=%lld task_clock_ms=%.5f cpu0=%d cpu1=%d observed_cpu0=%d observed_cpu1=%d observed_end0=%d observed_end1=%d counts=",
++       C == 0 ? "handoff" : "fair",lock_type==L_TAS?"tas":lock_type==L_TTAS?"ttas":lock_type==L_BACKOFF?"backoff":lock_type==L_TICKET?"ticket":"mutex",
++       N,C,elapsed,sum,min,max,min?(long double)max/min:INFINITY,jain,
++       expected.total,fair_shared.total,expected_hist,hist_sum,fair_shared.max_score,expected.max_score,ok,
++       csw(&after)-csw(&before),(long long)(after.ru_nvcsw-before.ru_nvcsw),(long long)(after.ru_nivcsw-before.ru_nivcsw),cpu_ms(&after)-cpu_ms(&before),
++       cpu0,cpu1,args[0].observed_start,N>1?args[1].observed_start:-1,args[0].observed_end,N>1?args[1].observed_end:-1);
+     for(int i=0;i<N;i++)printf("%s%" PRIu64,i?",":"",args[i].count);
+     printf("\n");
+     free(threads);free(args);pthread_barrier_destroy(&ready_barrier);
+-    pthread_mutex_destroy(&L.mutex);return 0;
++    pthread_mutex_destroy(&L.mutex);return !ok;
+ }
+ static volatile uint64_t *false_counters;
+ static size_t counter_stride;
+@@ -469,8 +490,8 @@
+     getrusage(RUSAGE_SELF,&after);
+     fprintf(stderr, "TIMED_REGION_END: elapsed_s=%.9f\n", t);
+     int ok=1; for(int i=0;i<N;i++)if(false_counters[(size_t)i*counter_stride]!=total_iters)ok=0;
+-    printf("RESULT mode=false_sharing placement=%s N=%d iterations_per_thread=%" PRIu64 " time_s=%.9f line_bytes=%ld csw=%lld task_clock_ms=%.5f ok=%d\n",
+-      padded?"padded":"packed",N,total_iters,t,line,csw(&after)-csw(&before),cpu_ms(&after)-cpu_ms(&before),ok);
++    printf("RESULT mode=false_sharing placement=%s N=%d iterations_per_thread=%" PRIu64 " time_s=%.9f line_bytes=%ld csw=%lld nvcsw=%lld nivcsw=%lld task_clock_ms=%.5f ok=%d\n",
++      padded?"padded":"packed",N,total_iters,t,line,csw(&after)-csw(&before),(long long)(after.ru_nvcsw-before.ru_nvcsw),(long long)(after.ru_nivcsw-before.ru_nivcsw),cpu_ms(&after)-cpu_ms(&before),ok);
+     free(threads);free(args);free(mem);pthread_barrier_destroy(&ready_barrier);
+     return !ok;
+ }
