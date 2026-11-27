@@ -1,0 +1,43 @@
+{
+  "pause": {
+    "command": [
+      "/usr/bin/gcc",
+      "-O2",
+      "-g",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-variable",
+      "-pthread",
+      "-DUSE_PAUSE",
+      "/mnt/d/PHD/PP/HW1/compliance_followup_results/20261127_174334_464065/build/benchmark_corrected.c",
+      "-o",
+      "/mnt/d/PHD/PP/HW1/compliance_followup_results/20261127_174334_464065/build/benchmark_corrected",
+      "-pthread",
+      "-lm"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/mnt/d/PHD/PP/HW1/compliance_followup_results/20261127_174334_464065/build/benchmark_corrected.c: In function \u2018region_timeout_handler\u2019:\n/mnt/d/PHD/PP/HW1/compliance_followup_results/20261127_174334_464065/build/benchmark_corrected.c:194:11: warning: ignoring return value of \u2018write\u2019 declared with attribute \u2018warn_unused_result\u2019 [-Wunused-result]\n  194 |     (void)write(STDERR_FILENO, msg, sizeof(msg)-1);\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+  },
+  "nopause": {
+    "command": [
+      "/usr/bin/gcc",
+      "-O2",
+      "-g",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-variable",
+      "-pthread",
+      "/mnt/d/PHD/PP/HW1/compliance_followup_results/20261127_174334_464065/build/benchmark_corrected.c",
+      "-o",
+      "/mnt/d/PHD/PP/HW1/compliance_followup_results/20261127_174334_464065/build/benchmark_corrected_nopause",
+      "-pthread",
+      "-lm"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/mnt/d/PHD/PP/HW1/compliance_followup_results/20261127_174334_464065/build/benchmark_corrected.c: In function \u2018region_timeout_handler\u2019:\n/mnt/d/PHD/PP/HW1/compliance_followup_results/20261127_174334_464065/build/benchmark_corrected.c:194:11: warning: ignoring return value of \u2018write\u2019 declared with attribute \u2018warn_unused_result\u2019 [-Wunused-result]\n  194 |     (void)write(STDERR_FILENO, msg, sizeof(msg)-1);\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n"
+  }
+}

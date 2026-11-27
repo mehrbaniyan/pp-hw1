@@ -1,0 +1,14 @@
+{
+  "total_rows": 63,
+  "expected_total_rows": 63,
+  "calibration_rows": 6,
+  "race_rows": 27,
+  "peterson_rows": 30,
+  "complete_63_trials": true,
+  "timeouts": 0,
+  "peterson_ok_counts": {
+    "plain": 4,
+    "volatile": 7,
+    "seq_cst": 10
+  }
+}

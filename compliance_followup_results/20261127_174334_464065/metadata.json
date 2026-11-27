@@ -1,0 +1,67 @@
+{
+  "started_local": "2026-11-27T17:43:35.543828+03:30",
+  "purpose": "Separate measurement-protocol compliance verification (63 trials); does not replace main_sweep_20261127/.",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "allowed_cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "mask": "0-7",
+  "predictions_sha256": "a453922c39c690c35f6575d8b9af8ea4778fdea1fa1f979d8270da73e3d00991",
+  "source_provenance": {
+    "original_source": "src/benchmark.c",
+    "original_sha256": "cc70844b11174b8d54bd7a3dcbbd5cce21510f813ca637b2e1b311cf1d96f8b1",
+    "patch_file": "src/compliance_measurement.patch",
+    "patch_sha256": "214fdb08ee7de845f3bd48ee35eb822c042f1e9aac985ebba35d285eafc775a1",
+    "corrected_source": "/mnt/d/PHD/PP/HW1/compliance_followup_results/20261127_174334_464065/build/benchmark_corrected.c",
+    "corrected_sha256": "94316a347c922f7672d491bfd473c663fb20d33c51949273c562233f652aebfc",
+    "cc": "/usr/bin/gcc",
+    "cflags_pause": [
+      "-O2",
+      "-g",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-variable",
+      "-pthread",
+      "-DUSE_PAUSE"
+    ],
+    "cflags_nopause": [
+      "-O2",
+      "-g",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-variable",
+      "-pthread"
+    ],
+    "ldflags": [
+      "-pthread",
+      "-lm"
+    ]
+  },
+  "perf_executable": "/usr/lib/linux-tools-6.8.0-151/perf",
+  "perf_events": [
+    "task-clock",
+    "cycles",
+    "instructions",
+    "cache-misses",
+    "branch-misses",
+    "L1-dcache-load-misses"
+  ],
+  "perf_event_groups": {
+    "base": "task-clock,cycles,instructions,cache-misses",
+    "optional": "branch-misses,L1-dcache-load-misses"
+  },
+  "deadline_s": 60,
+  "external_watchdog_s": 75,
+  "planned_trials": 63,
+  "finished_local": "2026-11-27T17:46:34.494136+03:30",
+  "completed_rows": 63
+}
