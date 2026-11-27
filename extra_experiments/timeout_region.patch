@@ -1,0 +1,67 @@
+--- src/benchmark.c
++++ benchmark_timeout.c
+@@ -4,6 +4,7 @@
+ #include <math.h>
+ #include <pthread.h>
+ #include <sched.h>
++#include <signal.h>
+ #include <stdatomic.h>
+ #include <stdbool.h>
+ #include <stdint.h>
+@@ -186,6 +187,29 @@
+     atomic_fetch_add_explicit(&finished, 1, memory_order_release);
+     return NULL;
+ }
++/* Separate diagnostic: stop the entire process if the timed region stalls.
++   write() and _exit() are async-signal-safe; do not call printf in a handler. */
++static void region_timeout_handler(int signo) {
++    (void)signo;
++    static const char msg[] = "PARALLEL_TIMEOUT: SIGALRM (60 s timed-region limit)\n";
++    (void)write(STDERR_FILENO, msg, sizeof(msg)-1);
++    _exit(124);
++}
++static void install_region_alarm(void) {
++    struct sigaction sa = {0};
++    sa.sa_handler = region_timeout_handler;
++    sigemptyset(&sa.sa_mask);
++    if (sigaction(SIGALRM, &sa, NULL) != 0) {
++        perror("sigaction SIGALRM"); exit(2);
++    }
++    sigset_t mask;
++    sigemptyset(&mask);
++    sigaddset(&mask, SIGALRM);
++    int rc = pthread_sigmask(SIG_UNBLOCK, &mask, NULL);
++    if (rc != 0) {
++        fprintf(stderr, "pthread_sigmask: %s\n", strerror(rc)); exit(2);
++    }
++}
+ static int benchmark(void) {
+     memset(&S,0,sizeof(S)); memset(&VS,0,sizeof(VS));
+     if (lock_type == L_SERIAL) {
+@@ -204,6 +228,7 @@
+     pthread_t *threads=calloc((size_t)N,sizeof(*threads));
+     thread_arg *args=calloc((size_t)N,sizeof(*args));
+     if(!threads || !args) abort();
++    install_region_alarm();
+     locks_init();
+     pthread_barrier_init(&ready_barrier,NULL,(unsigned)N+1);
+     atomic_store(&go_signal,false); atomic_store(&finished,0);
+@@ -214,13 +239,18 @@
+     pthread_barrier_wait(&ready_barrier);
+     struct rusage before,after;
+     getrusage(RUSAGE_SELF,&before);
++    fputs("TIMED_REGION_START: deadline=60 s\n", stderr);
++    fflush(stderr);
+     double t0=now_sec();
++    alarm(60);
+     atomic_store_explicit(&go_signal,true,memory_order_release);
+     /* Join releases the coordinating thread's CPU; do not steal a worker core
+        by busy-spinning on a finish counter under constrained CPU quota. */
+     for(int i=0;i<N;i++) pthread_join(threads[i],NULL);
+     double elapsed=now_sec()-t0;
++    alarm(0);
+     getrusage(RUSAGE_SELF,&after);
++    fprintf(stderr, "TIMED_REGION_END: elapsed_s=%.9f\n", elapsed);
+     uint64_t ops_min=UINT64_MAX,ops_max=0;
+     for(int i=0;i<N;i++) {
+         if(args[i].count<ops_min)ops_min=args[i].count;

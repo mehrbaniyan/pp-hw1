@@ -2,6 +2,7 @@
 """Pre-flight guide for the local agent before running any long benchmarks."""
 from pathlib import Path
 import os, platform, shutil, subprocess, sys
+from run_experiments import find_perf_binary
 
 def call(args):
     try:
@@ -19,6 +20,7 @@ for cmd in [['nproc'],['lscpu'],['lscpu','-e=CPU,CORE,SOCKET,NODE,MAXMHZ,ONLINE'
     print('\n$',' '.join(cmd),'\n',call(cmd))
 for name in ('gcc','make','taskset','perf','python3','lscpu'):
     print(f'{name}: {shutil.which(name) or "MISSING"}')
+print('Actual runnable perf binary:',find_perf_binary() or 'NOT FOUND')
 for name in ('matplotlib','pandas','numpy'):
     try:
         mod=__import__(name)

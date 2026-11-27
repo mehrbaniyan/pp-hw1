@@ -1,0 +1,30 @@
+# Compiled executables and Python caches
+/src/benchmark
+/src/benchmark_nopause
+__pycache__/
+*.py[cod]
+.venv/
+
+# Large deliverables, binary figures, and local submission archives (kept on disk, outside Git)
+/Report.docx
+/PP_HW1_MEASURED_RESULTS_*.zip
+/figures/**/*.png
+/figures/**/*.svg
+
+# Large raw logs, duplicate snapshot source trees, and binary figures inside snapshots
+/main_sweep_20261127/data/perf/
+/main_sweep_20261127/figures/
+/main_sweep_20261127/src/
+/main_sweep_20261127/analysis/
+/overnight_run_20261124_010912/data/perf/
+/overnight_run_20261124_010912/figures/
+/overnight_run_20261124_010912/src/
+/overnight_run_20261124_010912/analysis/
+
+# Diagnostic and follow-up archives and extracted raw trace/log trees
+/extra_results/*.zip
+/extra_results/*/E*/
+/extra_results/*/commands.jsonl
+/extra_results/*/runs.jsonl
+/fairness_followup_results/*.zip
+/timeout_followup_results/*.zip

@@ -61,13 +61,31 @@ def parse_result(raw):
     return {}
 
 
+def is_user_only_event(event_label):
+    """Recognize perf's implicit :u scope under restricted perf_event_paranoid.
+
+    User-only hardware events are useful, but context switches happen in the
+    kernel. Counting `context-switches:u = 0` as a genuine zero is misleading.
+    """
+    parts = event_label.strip().split(':', 1)
+    if len(parts) == 1:
+        return False
+    modifiers = parts[1].split('/', 1)[0]
+    return 'u' in modifiers and 'k' not in modifiers
+
+
 def parse_perf(raw):
     result = {}
     for line in raw.splitlines():
         pieces = line.split(',')
         if len(pieces) < 3:
             continue
-        value, event = pieces[0].strip(), pieces[2].strip().split(':',1)[0]
+        value, event_label = pieces[0].strip(), pieces[2].strip()
+        event = event_label.split(':',1)[0]
+        # Never overwrite a real getrusage context-switch count with the
+        # meaningless user-only value reported by a restricted WSL perf.
+        if event == 'context-switches' and is_user_only_event(event_label):
+            continue
         try:
             n = float(value.replace(' ',''))
         except ValueError:
@@ -99,18 +117,53 @@ def process_call(args, timeout):
         return stdout,stderr,-9,'timeout',time.monotonic()-started
 
 
-def perf_probe():
+def find_perf_binary():
+    """Find a real perf binary, bypassing WSL's nonfunctional /usr/bin/perf shim."""
+    candidates = []
+    explicit = os.environ.get('HW1_PERF_BIN')
+    if explicit:
+        candidates.append(explicit)
+    in_path = shutil.which('perf')
+    if in_path:
+        candidates.append(in_path)
+    candidates.extend(str(p) for p in sorted(Path('/usr/lib').glob('linux-tools-*/perf'),reverse=True))
+    candidates.extend(str(p) for p in sorted(Path('/usr/lib/linux-tools').glob('*/perf'),reverse=True))
+    for candidate in dict.fromkeys(candidates):
+        try:
+            p = subprocess.run([candidate,'--version'],capture_output=True,text=True,timeout=6)
+            if p.returncode == 0 and 'perf version' in (p.stdout+p.stderr).lower():
+                return candidate
+        except (OSError,subprocess.TimeoutExpired):
+            continue
+    return None
+
+
+def perf_probe(perf_binary=None):
     events = ('task-clock','context-switches','cycles','instructions','cache-misses')
     text=[]
     allowed=[]
-    if not shutil.which('perf'):
-        return [],'perf not installed\n'
+    if not perf_binary:
+        return [],'No runnable perf executable found (the Ubuntu WSL launcher may not be sufficient).\n'
+    text.append(f'RUNNABLE PERF EXECUTABLE: {perf_binary}\n')
     for ev in events:
         try:
-            p = subprocess.run(['perf','stat','-x,','-e',ev,'--','true'], capture_output=True, text=True, timeout=12)
-            # perf may exit successfully but emit <not supported> or <not counted>.
-            works = p.returncode == 0 and '<not supported>' not in p.stderr.lower() and '<not counted>' not in p.stderr.lower()
-            text.append(f'{ev}: {"available" if works else "unavailable"}; exit={p.returncode}\n{p.stderr}\n')
+            # A sleeping/waking process generates actual scheduling events. A
+            # bare `true` can yield zero even when kernel counting works.
+            test_program = ([sys.executable, '-c',
+                             'import time; [time.sleep(0.01) for _ in range(25)]']
+                            if ev == 'context-switches' else ['true'])
+            p = subprocess.run([perf_binary,'stat','-x,','-e',ev,'--']+test_program,
+                               capture_output=True, text=True, timeout=12)
+            measured = parse_perf(p.stderr)
+            key = {'context-switches':'csw','task-clock':'task_clock_ms',
+                   'cycles':'cycles','instructions':'instructions',
+                   'cache-misses':'cache_misses'}[ev]
+            works = (p.returncode == 0 and key in measured and
+                     (ev != 'context-switches' or measured[key] > 0))
+            reason = ('available' if works else
+                      'unavailable for reliable kernel scheduling counts; use getrusage fallback'
+                      if ev == 'context-switches' else 'unavailable')
+            text.append(f'{ev}: {reason}; exit={p.returncode}\n{p.stderr}\n')
             if works:
                 allowed.append(ev)
         except Exception as exc:
@@ -182,8 +235,11 @@ class Suite:
         self.H = len(self.selected)
         self.mask = ','.join(str(x) for x in self.selected)
         self.prefix = ['taskset','-c',self.mask] if shutil.which('taskset') else []
-        self.events,self.perf_report=perf_probe()
-        self.counter_source='perf' if 'task-clock' in self.events and 'context-switches' in self.events else 'getrusage_fallback'
+        self.perf_bin=find_perf_binary()
+        self.events,self.perf_report=perf_probe(self.perf_bin)
+        self.counter_source=('perf' if 'task-clock' in self.events and 'context-switches' in self.events
+                             else 'perf_plus_getrusage_context_switches' if self.events
+                             else 'getrusage_fallback')
         (HW/'perf_probe.txt').write_text(self.perf_report,encoding='utf-8')
         desc = {'lscpu.txt':['lscpu'], 'lscpu-e.txt':['lscpu','-e'],
                 'lscpu-extended.txt':['lscpu','-e=CPU,CORE,SOCKET,NODE,MAXMHZ,ONLINE'],
@@ -209,7 +265,7 @@ class Suite:
             self.metadata=dict(started_local=time.strftime('%Y-%m-%d %H:%M:%S %z'),mode=mode,
                 H=self.H,used_cpu_numbers=self.selected,accessible_cpu_numbers=self.accessible,
                 cgroup_quota_cpus=self.quota,cpu_mask=self.mask,predictions_sha256=self.pred_hash,source_sha256=self.source_hashes,
-                perf_events=self.events,counter_source=self.counter_source,
+                perf_events=self.events,perf_executable=self.perf_bin,counter_source=self.counter_source,
                 platform='Linux',timeout_parallel_region_s=60,
                 run_notice='FULL follows assignment settings; QUICK is testing only, not for report submission')
             self.metadata_path.write_text(json.dumps(self.metadata,indent=2)+'\n')
@@ -248,7 +304,7 @@ class Suite:
     def run(self,mode,tag,opts,timeout=60,use_perf=True,binary=BIN):
         cmd=self.prefix+[str(binary),'--mode',mode]+list(map(str,opts))
         perf_used=use_perf and len(self.events)>0
-        full_cmd=(['perf','stat','-x,','-e',','.join(self.events),'--']+cmd) if perf_used else cmd
+        full_cmd=([self.perf_bin,'stat','-x,','-e',','.join(self.events),'--']+cmd) if perf_used else cmd
         out,err,rc,proc_status,wall=process_call(full_cmd,timeout)
         parsed=parse_result(out)
         perf_values=parse_perf(err) if perf_used else {}
@@ -275,11 +331,12 @@ class Suite:
             status='incorrect'
         else:
             status=f'error_exit_{rc}'
-        result.update(status=status,counter_source=source,perf_events=','.join(self.events) if source=='perf' else '')
+        result.update(status=status,counter_source=source,perf_events=','.join(self.events) if perf_used and perf_values else '')
         log=(f'TIMESTAMP: {time.strftime("%Y-%m-%d %H:%M:%S %z")}\n'
              f'COMMAND: {" ".join(map(str,full_cmd))}\nSTATUS: {status}\nRETURN_CODE: {rc}\n'
              f'PROCESS_WALL_S: {wall:.6f}\nCOUNTER_SOURCE: {source}\n'
              'NOTE: perf stat covers whole process including setup/verification, not only its timed parallel region.\n'
+             'NOTE: user-only context-switches:u is not a valid kernel scheduling count; use timed-region getrusage fallback if detected.\n'
              f'STDOUT:\n{out}\nSTDERR / PERF:\n{err}\n')
         (PERF/(tag+'.txt')).write_text(log,encoding='utf-8')
         return result
