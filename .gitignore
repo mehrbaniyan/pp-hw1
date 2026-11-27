@@ -50,3 +50,4 @@ __pycache__/
 /extra_results/*/runs.jsonl
 /fairness_followup_results/*.zip
 /timeout_followup_results/*.zip
+/PP-F26-AbbasMehrbaniyan-40433297-HW1.zip
