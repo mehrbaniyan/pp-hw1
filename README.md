@@ -1,6 +1,7 @@
 # Parallel Processing HW1: Locks, Contention and Amdahl's Law
 
 **Student:** Abbas Mehrbaniyan (40433297)  
+**Repository:** https://github.com/mehrbaniyan/pp-hw1  
 **Deliverables:** `Report.docx` / `Report.pdf` (final report) and `PREDICTIONS.md` (pre-Task-4 predictions preserved from the initial Git commit)
 
 ## Environment
