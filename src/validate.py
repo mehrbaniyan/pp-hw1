@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Validate the full rubric without treating intentional races or timeouts as fabrications."""
-import csv,hashlib,json,math
+import argparse,csv,hashlib,json,math
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
-DATA=ROOT/'data'
+
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--data',type=Path,default=ROOT/'data',help='Dataset directory containing metadata.json and CSVs')
+parser.add_argument('--out',type=Path,default=None,help='Optional output path for VALIDATION.json (defaults to <data>/VALIDATION.json)')
+parser.add_argument('--no-write',action='store_true',help='Validate and print JSON without writing VALIDATION.json')
+args=parser.parse_args()
+DATA=args.data.resolve()
 
 def read(name):
     p=DATA/(name+'.csv')
@@ -70,5 +76,7 @@ result['review_manually']=[
   'Review compiler assembly, oral defense, prediction timing and source code',
   'Time-out rows count as recorded findings, not missing performance estimates',
 ]
-(DATA/'VALIDATION.json').write_text(json.dumps(result,indent=2)+'\n')
+val_out = args.out.resolve() if args.out else (DATA/'VALIDATION.json')
+if not args.no_write:
+    val_out.write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2))

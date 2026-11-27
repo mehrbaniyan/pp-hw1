@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Data-only plots and tables. Never inserts unsupported analysis into a final report."""
 from pathlib import Path
-import json,math
+import argparse,json,math
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -9,7 +9,18 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT=Path(__file__).resolve().parent.parent
-DATA=ROOT/'data';FIG=ROOT/'figures';FIG.mkdir(parents=True,exist_ok=True)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--data',type=Path,default=ROOT/'data',help='Dataset directory containing metadata.json and CSVs')
+parser.add_argument('--out',type=Path,default=None,help='Output directory for generated PNGs (defaults to <data>/../figures)')
+parser.add_argument('--table-out',type=Path,default=None,help='Output directory for derived summary CSVs (defaults to --data)')
+args=parser.parse_args()
+DATA=args.data.resolve()
+FIG=(args.out.resolve() if args.out else (DATA.parent/'figures'))
+TABLE_OUT=(args.table_out.resolve() if args.table_out else DATA)
+FIG.mkdir(parents=True,exist_ok=True)
+TABLE_OUT.mkdir(parents=True,exist_ok=True)
+if not (DATA/'metadata.json').exists():
+    raise SystemExit(f'No {DATA}/metadata.json found. Pass --data <dataset/data> or run make sweep first.')
 meta=json.loads((DATA/'metadata.json').read_text());H=int(meta['H'])
 settings=json.loads((DATA/'settings.json').read_text())
 locks=['tas','ttas','backoff','ticket','mutex']
@@ -65,7 +76,7 @@ for (F,lock,N),g in main.groupby(['F','lock','N']):
     metrics['Amdahl_bound']=1/(settings[str(F)]['calibrated_F']+(1-settings[str(F)]['calibrated_F'])/min(N,H))
     parts.append(metrics)
 s=pd.DataFrame(parts).sort_values(['F','lock','N'])
-s.to_csv(DATA/'derived_summary.csv',index=False)
+s.to_csv(TABLE_OUT/'derived_summary.csv',index=False)
 for F in (.5,.1):
     sub=s[s.F==F]
     nall=sorted(main_raw['N'].unique().astype(int))
@@ -95,7 +106,7 @@ for F in (.5,.1):
     save(f'karp_flatt_F{F}',f'Karp–Flatt serial fraction for F={F}, only N between 2 and H')
 
     hs=sub[sub.N==H][['F','lock','N','time_s','serial_time_s','speedup','karp_flatt_e','Amdahl_bound','csw','task_clock_ms','region_csw','region_task_clock_ms','perf_csw','perf_task_clock_ms','cycles','instructions','cache_misses','ipc','valid_runs','timeouts']]
-    hs.to_csv(DATA/(f'H_table_F{F}.csv'),index=False)
+    hs.to_csv(TABLE_OUT/(f'H_table_F{F}.csv'),index=False)
 
 race=load('race')
 if not race.empty:
@@ -122,7 +133,7 @@ if not pet.empty:
 fair=good(load('fairness'))
 if not fair.empty:
     gs=fair.groupby(['lock','N'],as_index=False)[['jain','ratio','total','csw','task_clock_ms']].median()
-    gs.to_csv(DATA/'fairness_medians.csv',index=False)
+    gs.to_csv(TABLE_OUT/'fairness_medians.csv',index=False)
     fig,ax=plt.subplots();xx=np.arange(len(locks));width=.38
     for i,N in enumerate((H,2*H)):
         yy=[float(gs[(gs.lock==l)&(gs.N==N)].jain.iloc[0]) if len(gs[(gs.lock==l)&(gs.N==N)]) else np.nan for l in locks]
@@ -156,7 +167,7 @@ if not hand.empty:
     ax.tick_params(axis='x',rotation=20)
     ax.set(ylabel='Nanoseconds / acquisition',title='Ticket lock, 2 threads, W=0, short critical section')
     save('handoff','Time per acquisition for available measured CPU placements; not a pure cache latency')
-    g.to_csv(DATA/'handoff_medians.csv',index=False)
+    g.to_csv(TABLE_OUT/'handoff_medians.csv',index=False)
 
 false=good(load('false_sharing'))
 if not false.empty:
@@ -169,7 +180,7 @@ if not false.empty:
     ax.legend();save('false_sharing','False-sharing elapsed time: packed vs cache-line-padded counters')
     pivot=g.pivot(index='N',columns='placement',values='time_s')
     pivot['packed_over_padded']=pivot['packed']/pivot['padded']
-    pivot.to_csv(DATA/'false_sharing_medians.csv')
+    pivot.to_csv(TABLE_OUT/'false_sharing_medians.csv')
 
 # Uncontended one-thread acquisition overhead, subtracting the true serial reference.
 fig,ax=plt.subplots();g=s[(s.F==.1)&(s.N==1)].set_index('lock').reindex(locks)
@@ -178,10 +189,11 @@ ax.bar(locks,values,color=[PALETTE[lk] for lk in locks])
 ax.set(ylabel='(Locked - serial) / record (ns)',title='Single-thread timing differences (target F=0.1)')
 save('uncontended_overhead','Estimated extra nanoseconds per one-thread lock/unlock from serial comparison')
 
-with (ROOT/'FIGURE_INDEX.md').open('w') as f:
+fig_index_path = FIG/'FIGURE_INDEX.md'
+with fig_index_path.open('w') as f:
     f.write('# Figures and output tables (measured data only)\n\n')
     f.write('These plots do not assert hardware causation; explanations must use the corresponding raw measurements.\n\n')
     for name,desc in index:
         f.write(f'- `figures/{name}.png`: {desc}\n')
     f.write('\nDerived tables: `data/derived_summary.csv`, `data/H_table_F0.5.csv`, `data/H_table_F0.1.csv`, and available `*_medians.csv`.\n')
-print(f'Created {len(index)} plots. Derived tables in data/.')
+print(f'Created {len(index)} plots in {FIG}. Derived tables in {TABLE_OUT}.')

@@ -1,15 +1,20 @@
-# Compiled executables and Python caches
+# Compiled executables, generated build dirs, and Python caches
 /src/benchmark
 /src/benchmark_nopause
+/build/
 __pycache__/
 *.py[cod]
 .venv/
 
-# Large deliverables, binary figures, and local submission archives (kept on disk, outside Git)
+# Large deliverables, binary figures, and local submission/review archives (kept on disk, outside Git)
 /Report.docx
 /PP_HW1_MEASURED_RESULTS_*.zip
+/HW1_Compliance_Implementation_Review.zip
 /figures/**/*.png
 /figures/**/*.svg
+/corrected_sweep_results/
+/compliance_followup_results/*.zip
+/compliance_followup_results/*/
 
 # Large raw logs, duplicate snapshot source trees, and binary figures inside snapshots
 /main_sweep_20261127/data/perf/

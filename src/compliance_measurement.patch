@@ -1,0 +1,229 @@
+--- src/benchmark.c
++++ benchmark_corrected.c
+@@ -4,6 +4,7 @@
+ #include <math.h>
+ #include <pthread.h>
+ #include <sched.h>
++#include <signal.h>
+ #include <stdatomic.h>
+ #include <stdbool.h>
+ #include <stdint.h>
+@@ -186,18 +187,46 @@
+     atomic_fetch_add_explicit(&finished, 1, memory_order_release);
+     return NULL;
+ }
++/* Compliance patch: async-signal-safe 60 s SIGALRM deadline for timed regions. */
++static void region_timeout_handler(int signo) {
++    (void)signo;
++    static const char msg[] = "PARALLEL_TIMEOUT: SIGALRM (60 s timed-region limit)\n";
++    (void)write(STDERR_FILENO, msg, sizeof(msg)-1);
++    _exit(124);
++}
++static void install_region_alarm(void) {
++    struct sigaction sa = {0};
++    sa.sa_handler = region_timeout_handler;
++    sigemptyset(&sa.sa_mask);
++    if (sigaction(SIGALRM, &sa, NULL) != 0) {
++        perror("sigaction SIGALRM"); exit(2);
++    }
++    sigset_t mask;
++    sigemptyset(&mask);
++    sigaddset(&mask, SIGALRM);
++    int rc = pthread_sigmask(SIG_UNBLOCK, &mask, NULL);
++    if (rc != 0) {
++        fprintf(stderr, "pthread_sigmask: %s\n", strerror(rc)); exit(2);
++    }
++}
+ static int benchmark(void) {
+     memset(&S,0,sizeof(S)); memset(&VS,0,sizeof(VS));
++    install_region_alarm();
+     if (lock_type == L_SERIAL) {
+         struct rusage before, after;
+         getrusage(RUSAGE_SELF, &before);
++        fputs("TIMED_REGION_START: deadline=60 s\n", stderr);
++        fflush(stderr);
+         double t0=now_sec();
++        alarm(60);
+         for(uint64_t i=0;i<total_iters;i++) shared_work(&S,private_work(i,W),C);
+         double elapsed=now_sec()-t0;
++        alarm(0);
+         getrusage(RUSAGE_SELF,&after);
++        fprintf(stderr, "TIMED_REGION_END: elapsed_s=%.9f\n", elapsed);
+         uint64_t sum=0; for(int j=0;j<NBUCKETS;j++)sum+=S.hist[j];
+-        printf("RESULT mode=bench lock=serial N=1 W=%d C=%d iters=%" PRIu64 " time_s=%.9f total=%" PRIu64 " hist_sum=%" PRIu64 " max_score=%" PRIu64 " ok=1 ops_min=%" PRIu64 " ops_max=%" PRIu64 " csw=%lld task_clock_ms=%.5f\n",
+-          W,C,total_iters,elapsed,S.total,sum,S.max_score,total_iters,total_iters,csw(&after)-csw(&before),cpu_ms(&after)-cpu_ms(&before));
++        printf("RESULT mode=bench lock=serial N=1 W=%d C=%d iters=%" PRIu64 " time_s=%.9f total=%" PRIu64 " hist_sum=%" PRIu64 " max_score=%" PRIu64 " ok=1 ops_min=%" PRIu64 " ops_max=%" PRIu64 " csw=%lld nvcsw=%lld nivcsw=%lld task_clock_ms=%.5f\n",
++          W,C,total_iters,elapsed,S.total,sum,S.max_score,total_iters,total_iters,csw(&after)-csw(&before),(long long)(after.ru_nvcsw-before.ru_nvcsw),(long long)(after.ru_nivcsw-before.ru_nivcsw),cpu_ms(&after)-cpu_ms(&before));
+         prevent_elision+=S.max_score;
+         return 0;
+     }
+@@ -214,13 +243,18 @@
+     pthread_barrier_wait(&ready_barrier);
+     struct rusage before,after;
+     getrusage(RUSAGE_SELF,&before);
++    fputs("TIMED_REGION_START: deadline=60 s\n", stderr);
++    fflush(stderr);
+     double t0=now_sec();
++    alarm(60);
+     atomic_store_explicit(&go_signal,true,memory_order_release);
+     /* Join releases the coordinating thread's CPU; do not steal a worker core
+        by busy-spinning on a finish counter under constrained CPU quota. */
+     for(int i=0;i<N;i++) pthread_join(threads[i],NULL);
+     double elapsed=now_sec()-t0;
++    alarm(0);
+     getrusage(RUSAGE_SELF,&after);
++    fprintf(stderr, "TIMED_REGION_END: elapsed_s=%.9f\n", elapsed);
+     uint64_t ops_min=UINT64_MAX,ops_max=0;
+     for(int i=0;i<N;i++) {
+         if(args[i].count<ops_min)ops_min=args[i].count;
+@@ -237,29 +271,39 @@
+     uint64_t total=(lock_type==L_NONE)?VS.total:S.total;
+     uint64_t hist_sum=0;
+     for(int i=0;i<NBUCKETS;i++) hist_sum+=(lock_type==L_NONE)?VS.hist[i]:S.hist[i];
+-    printf("RESULT mode=bench lock=%s N=%d W=%d C=%d iters=%" PRIu64 " time_s=%.9f total=%" PRIu64 " hist_sum=%" PRIu64 " expected_total=%" PRIu64 " expected_hist=%" PRIu64 " max_score=%" PRIu64 " ok=%d ops_min=%" PRIu64 " ops_max=%" PRIu64 " csw=%lld task_clock_ms=%.5f\n",
++    printf("RESULT mode=bench lock=%s N=%d W=%d C=%d iters=%" PRIu64 " time_s=%.9f total=%" PRIu64 " hist_sum=%" PRIu64 " expected_total=%" PRIu64 " expected_hist=%" PRIu64 " max_score=%" PRIu64 " ok=%d ops_min=%" PRIu64 " ops_max=%" PRIu64 " csw=%lld nvcsw=%lld nivcsw=%lld task_clock_ms=%.5f\n",
+         lock_type==L_NONE?"nolock":lock_type==L_TAS?"tas":lock_type==L_TTAS?"ttas":lock_type==L_BACKOFF?"backoff":lock_type==L_TICKET?"ticket":"mutex",
+         N,W,C,total_iters,elapsed,total,hist_sum,ref.total,ref.total*(uint64_t)C,
+         (lock_type==L_NONE)?VS.max_score:S.max_score,ok,ops_min,ops_max,
+-        csw(&after)-csw(&before),cpu_ms(&after)-cpu_ms(&before));
++        csw(&after)-csw(&before),(long long)(after.ru_nvcsw-before.ru_nvcsw),(long long)(after.ru_nivcsw-before.ru_nivcsw),cpu_ms(&after)-cpu_ms(&before));
+     free(threads);free(args);pthread_barrier_destroy(&ready_barrier);
+     pthread_mutex_destroy(&L.mutex);
+     return (!ok && lock_type!=L_NONE)?1:0;
+ }
+ static int calibration(int count) {
++    install_region_alarm();
+     volatile uint64_t sum=0;
+     shared_t t={0};
+     /* Warm up functions and memory. */
+     for(int i=0;i<10000;i++){ uint64_t h=private_work((uint64_t)i,W); shared_work(&t,h,C); sum^=h; }
+     memset(&t,0,sizeof(t));
++    struct rusage before, after;
++    getrusage(RUSAGE_SELF, &before);
++    fputs("TIMED_REGION_START: deadline=60 s\n", stderr);
++    fflush(stderr);
++    alarm(60);
+     double t0=now_sec();
+     for(int i=0;i<count;i++)sum ^= private_work((uint64_t)i,W);
+     double pw=now_sec()-t0;
+     t0=now_sec();
+     for(int i=0;i<count;i++)shared_work(&t,(uint64_t)i*0x9E3779B97F4A7C15ULL,C);
+     double sc=now_sec()-t0;
++    alarm(0);
++    getrusage(RUSAGE_SELF, &after);
++    fprintf(stderr, "TIMED_REGION_END: elapsed_s=%.9f\n", pw + sc);
+     prevent_elision^=sum^t.total;
+-    printf("RESULT mode=calibrate W=%d C=%d count=%d private_s=%.9f shared_s=%.9f F_measured=%.7f\n",W,C,count,pw,sc,sc/(pw+sc));
++    printf("RESULT mode=calibrate W=%d C=%d count=%d private_s=%.9f shared_s=%.9f F_measured=%.7f csw=%lld nvcsw=%lld nivcsw=%lld task_clock_ms=%.5f\n",
++           W,C,count,pw,sc,sc/(pw+sc),csw(&after)-csw(&before),(long long)(after.ru_nvcsw-before.ru_nvcsw),(long long)(after.ru_nivcsw-before.ru_nivcsw),cpu_ms(&after)-cpu_ms(&before));
+     return 0;
+ }
+ /* Each thread increments a shared counter, protected by one of three Peterson variants.
+@@ -268,10 +312,12 @@
+ static volatile int flag_volatile[2],last_volatile;
+ static atomic_int flag_atomic[2],last_atomic;
+ static pthread_barrier_t pet_barrier;
++static atomic_bool pet_go_signal;
+ typedef struct {int id,variant;uint64_t iterations;} pet_arg;
+ static void *pet_worker(void *ptr) {
+     pet_arg *a=ptr; int me=a->id, other=1-me;
+     pthread_barrier_wait(&pet_barrier);
++    while(!atomic_load_explicit(&pet_go_signal,memory_order_acquire)) SPIN_HINT();
+     for(uint64_t i=0;i<a->iterations;i++) {
+         if(a->variant==0) {
+             flag_plain[me]=1; last_plain=me;
+@@ -293,19 +339,33 @@
+     return NULL;
+ }
+ static int peterson(int variant,uint64_t count) {
++    install_region_alarm();
+     flag_plain[0]=flag_plain[1]=last_plain=0;
+     flag_volatile[0]=flag_volatile[1]=last_volatile=0;
+     atomic_init(&flag_atomic[0],0);atomic_init(&flag_atomic[1],0);atomic_init(&last_atomic,0);
+     S.total=0;pthread_t tids[2];pet_arg a[2];
+-    pthread_barrier_init(&pet_barrier,NULL,2);
++    pthread_barrier_init(&pet_barrier,NULL,3);
++    atomic_store(&pet_go_signal,false);
++    for(int i=0;i<2;i++) {a[i]=(pet_arg){i,variant,count}; if(pthread_create(&tids[i],NULL,pet_worker,&a[i]))abort();}
++    pthread_barrier_wait(&pet_barrier);
++    struct rusage before,after;
++    getrusage(RUSAGE_SELF,&before);
++    fputs("TIMED_REGION_START: deadline=60 s\n", stderr);
++    fflush(stderr);
+     double t0=now_sec();
+-    for(int i=0;i<2;i++) {a[i]=(pet_arg){i,variant,count};pthread_create(&tids[i],NULL,pet_worker,&a[i]);}
++    alarm(60);
++    atomic_store_explicit(&pet_go_signal,true,memory_order_release);
+     for(int i=0;i<2;i++)pthread_join(tids[i],NULL);
+     double sec=now_sec()-t0;
++    alarm(0);
++    getrusage(RUSAGE_SELF,&after);
++    fprintf(stderr, "TIMED_REGION_END: elapsed_s=%.9f\n", sec);
+     pthread_barrier_destroy(&pet_barrier);
+-    printf("RESULT mode=peterson variant=%s iterations=%" PRIu64 " expected=%" PRIu64 " actual=%" PRIu64 " ok=%d time_s=%.9f\n",
+-      variant==0?"plain":variant==1?"volatile":"seq_cst",count,2*count,S.total,S.total==2*count,sec);
+-    return S.total==2*count?0:1;
++    bool ok=(S.total==2*count);
++    printf("RESULT mode=peterson variant=%s iterations=%" PRIu64 " expected=%" PRIu64 " actual=%" PRIu64 " ok=%d time_s=%.9f csw=%lld nvcsw=%lld nivcsw=%lld task_clock_ms=%.5f\n",
++      variant==0?"plain":variant==1?"volatile":"seq_cst",count,2*count,S.total,ok,sec,
++      csw(&after)-csw(&before),(long long)(after.ru_nvcsw-before.ru_nvcsw),(long long)(after.ru_nivcsw-before.ru_nivcsw),cpu_ms(&after)-cpu_ms(&before));
++    return ok?0:1;
+ }
+ static atomic_bool fair_stop;
+ static shared_t fair_shared;
+@@ -326,6 +386,7 @@
+     return NULL;
+ }
+ static int fairness(double seconds,int cpu0,int cpu1) {
++    install_region_alarm();
+     memset(&fair_shared,0,sizeof(fair_shared));
+     locks_init(); atomic_store(&fair_stop,false);
+     atomic_store(&fair_previous,-1);atomic_store(&handoff_transitions,0);
+@@ -340,13 +401,19 @@
+     }
+     pthread_barrier_wait(&ready_barrier);
+     struct rusage before,after; getrusage(RUSAGE_SELF,&before);
+-    double t0=now_sec(); atomic_store_explicit(&go_signal,true,memory_order_release);
++    fputs("TIMED_REGION_START: deadline=60 s\n", stderr);
++    fflush(stderr);
++    double t0=now_sec();
++    alarm(60);
++    atomic_store_explicit(&go_signal,true,memory_order_release);
+     struct timespec sl={.tv_sec=(time_t)seconds,.tv_nsec=(long)((seconds-(time_t)seconds)*1e9)};
+     nanosleep(&sl,NULL);
+     atomic_store_explicit(&fair_stop,true,memory_order_release);
+     for(int i=0;i<N;i++)pthread_join(threads[i],NULL);
+     double elapsed=now_sec()-t0;
++    alarm(0);
+     getrusage(RUSAGE_SELF,&after);
++    fprintf(stderr, "TIMED_REGION_END: elapsed_s=%.9f\n", elapsed);
+     uint64_t min=UINT64_MAX,max=0,sum=0;
+     long double sumsq=0;
+     for(int i=0;i<N;i++) {
+@@ -375,6 +442,7 @@
+     return NULL;
+ }
+ static int false_sharing(int padded) {
++    install_region_alarm();
+     long line=sysconf(_SC_LEVEL1_DCACHE_LINESIZE);
+     if(line<=0)line=64;
+     counter_stride=padded?(size_t)line/sizeof(uint64_t):1;
+@@ -390,9 +458,16 @@
+     for(int i=0;i<N;i++) {args[i]=(thread_arg){.tid=i,.cpu=-1};pthread_create(&threads[i],NULL,false_worker,&args[i]);}
+     pthread_barrier_wait(&ready_barrier);
+     struct rusage before,after;getrusage(RUSAGE_SELF,&before);
+-    double t0=now_sec();atomic_store(&go_signal,true);
++    fputs("TIMED_REGION_START: deadline=60 s\n", stderr);
++    fflush(stderr);
++    double t0=now_sec();
++    alarm(60);
++    atomic_store(&go_signal,true);
+     for(int i=0;i<N;i++)pthread_join(threads[i],NULL);
+-    double t=now_sec()-t0;getrusage(RUSAGE_SELF,&after);
++    double t=now_sec()-t0;
++    alarm(0);
++    getrusage(RUSAGE_SELF,&after);
++    fprintf(stderr, "TIMED_REGION_END: elapsed_s=%.9f\n", t);
+     int ok=1; for(int i=0;i<N;i++)if(false_counters[(size_t)i*counter_stride]!=total_iters)ok=0;
+     printf("RESULT mode=false_sharing placement=%s N=%d iterations_per_thread=%" PRIu64 " time_s=%.9f line_bytes=%ld csw=%lld task_clock_ms=%.5f ok=%d\n",
+       padded?"padded":"packed",N,total_iters,t,line,csw(&after)-csw(&before),cpu_ms(&after)-cpu_ms(&before),ok);
