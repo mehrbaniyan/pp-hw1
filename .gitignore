@@ -16,10 +16,17 @@ __pycache__/
 /main_sweep_20261127/figures/
 /main_sweep_20261127/src/
 /main_sweep_20261127/analysis/
+/main_sweep_20261127/Makefile
+/main_sweep_20261127/PREDICTIONS.md
+/main_sweep_20261127/FIGURE_INDEX.md
 /overnight_run_20261124_010912/data/perf/
 /overnight_run_20261124_010912/figures/
 /overnight_run_20261124_010912/src/
 /overnight_run_20261124_010912/analysis/
+/overnight_run_20261124_010912/Makefile
+/overnight_run_20261124_010912/PREDICTIONS.md
+/overnight_run_20261124_010912/FIGURE_INDEX.md
+/overnight_run_20261124_010912/requirements.txt
 
 # Diagnostic and follow-up archives and extracted raw trace/log trees
 /extra_results/*.zip

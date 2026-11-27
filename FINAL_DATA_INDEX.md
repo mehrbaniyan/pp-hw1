@@ -1,0 +1,2051 @@
+# Final raw data index
+
+Primary: `main_sweep_20261127/` (November 27 full sweep; matches the original collected archive archived in `../HW1_Archive/main_sweep_duplicate_zip/`).
+
+Original collected archive (verified 100% identical and moved to external archive): `../HW1_Archive/main_sweep_duplicate_zip/PP_HW1_MEASURED_RESULTS_DESKTOP-9NF5KGE_20261127_011909.zip`
+
+## Primary archive contents
+
+- `main_sweep_20261127/FIGURE_INDEX.md`
+- `main_sweep_20261127/Makefile`
+- `main_sweep_20261127/PREDICTIONS.md`
+- `main_sweep_20261127/analysis/benchmark.s`
+- `main_sweep_20261127/data/H_table_F0.1.csv`
+- `main_sweep_20261127/data/H_table_F0.5.csv`
+- `main_sweep_20261127/data/VALIDATION.json`
+- `main_sweep_20261127/data/calibration.csv`
+- `main_sweep_20261127/data/derived_summary.csv`
+- `main_sweep_20261127/data/fairness.csv`
+- `main_sweep_20261127/data/fairness_medians.csv`
+- `main_sweep_20261127/data/false_sharing.csv`
+- `main_sweep_20261127/data/false_sharing_medians.csv`
+- `main_sweep_20261127/data/handoff.csv`
+- `main_sweep_20261127/data/handoff_medians.csv`
+- `main_sweep_20261127/data/main.csv`
+- `main_sweep_20261127/data/metadata.json`
+- `main_sweep_20261127/data/pause.csv`
+- `main_sweep_20261127/data/perf/calib_F0.1_W10_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W10_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W10_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W11_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W11_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W11_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W12_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W12_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W12_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W14_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W14_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W14_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W18_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W18_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W18_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W1_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W1_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W1_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W2_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W2_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W2_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W3_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W3_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W3_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W4_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W4_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W4_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W6_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W6_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W6_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W7_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W7_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W7_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W8_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W8_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W8_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W9_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W9_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_W9_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.1_starter.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W1_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W1_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W1_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W2_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W2_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W2_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W3_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W3_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W3_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W4_r1.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W4_r2.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_W4_r3.txt`
+- `main_sweep_20261127/data/perf/calib_F0.5_starter.txt`
+- `main_sweep_20261127/data/perf/fair_backoff_N16_r1.txt`
+- `main_sweep_20261127/data/perf/fair_backoff_N16_r2.txt`
+- `main_sweep_20261127/data/perf/fair_backoff_N16_r3.txt`
+- `main_sweep_20261127/data/perf/fair_backoff_N8_r1.txt`
+- `main_sweep_20261127/data/perf/fair_backoff_N8_r2.txt`
+- `main_sweep_20261127/data/perf/fair_backoff_N8_r3.txt`
+- `main_sweep_20261127/data/perf/fair_mutex_N16_r1.txt`
+- `main_sweep_20261127/data/perf/fair_mutex_N16_r2.txt`
+- `main_sweep_20261127/data/perf/fair_mutex_N16_r3.txt`
+- `main_sweep_20261127/data/perf/fair_mutex_N8_r1.txt`
+- `main_sweep_20261127/data/perf/fair_mutex_N8_r2.txt`
+- `main_sweep_20261127/data/perf/fair_mutex_N8_r3.txt`
+- `main_sweep_20261127/data/perf/fair_tas_N16_r1.txt`
+- `main_sweep_20261127/data/perf/fair_tas_N16_r2.txt`
+- `main_sweep_20261127/data/perf/fair_tas_N16_r3.txt`
+- `main_sweep_20261127/data/perf/fair_tas_N8_r1.txt`
+- `main_sweep_20261127/data/perf/fair_tas_N8_r2.txt`
+- `main_sweep_20261127/data/perf/fair_tas_N8_r3.txt`
+- `main_sweep_20261127/data/perf/fair_ticket_N16_r1.txt`
+- `main_sweep_20261127/data/perf/fair_ticket_N16_r2.txt`
+- `main_sweep_20261127/data/perf/fair_ticket_N16_r3.txt`
+- `main_sweep_20261127/data/perf/fair_ticket_N8_r1.txt`
+- `main_sweep_20261127/data/perf/fair_ticket_N8_r2.txt`
+- `main_sweep_20261127/data/perf/fair_ticket_N8_r3.txt`
+- `main_sweep_20261127/data/perf/fair_ttas_N16_r1.txt`
+- `main_sweep_20261127/data/perf/fair_ttas_N16_r2.txt`
+- `main_sweep_20261127/data/perf/fair_ttas_N16_r3.txt`
+- `main_sweep_20261127/data/perf/fair_ttas_N8_r1.txt`
+- `main_sweep_20261127/data/perf/fair_ttas_N8_r2.txt`
+- `main_sweep_20261127/data/perf/fair_ttas_N8_r3.txt`
+- `main_sweep_20261127/data/perf/false_packed_N2_r1.txt`
+- `main_sweep_20261127/data/perf/false_packed_N2_r2.txt`
+- `main_sweep_20261127/data/perf/false_packed_N2_r3.txt`
+- `main_sweep_20261127/data/perf/false_packed_N4_r1.txt`
+- `main_sweep_20261127/data/perf/false_packed_N4_r2.txt`
+- `main_sweep_20261127/data/perf/false_packed_N4_r3.txt`
+- `main_sweep_20261127/data/perf/false_packed_N8_r1.txt`
+- `main_sweep_20261127/data/perf/false_packed_N8_r2.txt`
+- `main_sweep_20261127/data/perf/false_packed_N8_r3.txt`
+- `main_sweep_20261127/data/perf/false_padded_N2_r1.txt`
+- `main_sweep_20261127/data/perf/false_padded_N2_r2.txt`
+- `main_sweep_20261127/data/perf/false_padded_N2_r3.txt`
+- `main_sweep_20261127/data/perf/false_padded_N4_r1.txt`
+- `main_sweep_20261127/data/perf/false_padded_N4_r2.txt`
+- `main_sweep_20261127/data/perf/false_padded_N4_r3.txt`
+- `main_sweep_20261127/data/perf/false_padded_N8_r1.txt`
+- `main_sweep_20261127/data/perf/false_padded_N8_r2.txt`
+- `main_sweep_20261127/data/perf/false_padded_N8_r3.txt`
+- `main_sweep_20261127/data/perf/handoff_same_socket_r1.txt`
+- `main_sweep_20261127/data/perf/handoff_same_socket_r2.txt`
+- `main_sweep_20261127/data/perf/handoff_same_socket_r3.txt`
+- `main_sweep_20261127/data/perf/handoff_smt_siblings_r1.txt`
+- `main_sweep_20261127/data/perf/handoff_smt_siblings_r2.txt`
+- `main_sweep_20261127/data/perf/handoff_smt_siblings_r3.txt`
+- `main_sweep_20261127/data/perf/handoff_unpinned_r1.txt`
+- `main_sweep_20261127/data/perf/handoff_unpinned_r2.txt`
+- `main_sweep_20261127/data/perf/handoff_unpinned_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N16_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N16_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N16_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N1_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N1_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N1_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N2_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N2_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N2_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N4_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N4_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N4_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N8_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N8_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_backoff_N8_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N16_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N16_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N16_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N1_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N1_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N1_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N2_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N2_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N2_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N4_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N4_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N4_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N8_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N8_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_mutex_N8_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N16_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N16_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N16_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N1_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N1_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N1_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N2_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N2_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N2_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N4_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N4_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N4_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N8_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N8_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_tas_N8_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N16_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N16_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N16_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N1_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N1_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N1_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N2_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N2_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N2_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N4_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N4_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N4_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N8_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N8_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ticket_N8_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N16_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N16_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N16_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N1_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N1_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N1_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N2_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N2_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N2_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N4_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N4_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N4_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N8_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N8_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.1_ttas_N8_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N16_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N16_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N16_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N1_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N1_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N1_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N2_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N2_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N2_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N4_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N4_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N4_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N8_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N8_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_backoff_N8_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N16_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N16_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N16_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N1_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N1_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N1_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N2_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N2_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N2_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N4_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N4_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N4_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N8_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N8_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_mutex_N8_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N16_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N16_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N16_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N1_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N1_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N1_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N2_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N2_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N2_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N4_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N4_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N4_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N8_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N8_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_tas_N8_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N16_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N16_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N16_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N1_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N1_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N1_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N2_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N2_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N2_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N4_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N4_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N4_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N8_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N8_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ticket_N8_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N16_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N16_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N16_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N1_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N1_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N1_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N2_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N2_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N2_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N4_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N4_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N4_r3.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N8_r1.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N8_r2.txt`
+- `main_sweep_20261127/data/perf/main_F0.5_ttas_N8_r3.txt`
+- `main_sweep_20261127/data/perf/pause_off_N16_r1.txt`
+- `main_sweep_20261127/data/perf/pause_off_N16_r2.txt`
+- `main_sweep_20261127/data/perf/pause_off_N16_r3.txt`
+- `main_sweep_20261127/data/perf/pause_off_N8_r1.txt`
+- `main_sweep_20261127/data/perf/pause_off_N8_r2.txt`
+- `main_sweep_20261127/data/perf/pause_off_N8_r3.txt`
+- `main_sweep_20261127/data/perf/pause_on_N16_r1.txt`
+- `main_sweep_20261127/data/perf/pause_on_N16_r2.txt`
+- `main_sweep_20261127/data/perf/pause_on_N16_r3.txt`
+- `main_sweep_20261127/data/perf/pause_on_N8_r1.txt`
+- `main_sweep_20261127/data/perf/pause_on_N8_r2.txt`
+- `main_sweep_20261127/data/perf/pause_on_N8_r3.txt`
+- `main_sweep_20261127/data/perf/peterson_plain_r1.txt`
+- `main_sweep_20261127/data/perf/peterson_plain_r10.txt`
+- `main_sweep_20261127/data/perf/peterson_plain_r2.txt`
+- `main_sweep_20261127/data/perf/peterson_plain_r3.txt`
+- `main_sweep_20261127/data/perf/peterson_plain_r4.txt`
+- `main_sweep_20261127/data/perf/peterson_plain_r5.txt`
+- `main_sweep_20261127/data/perf/peterson_plain_r6.txt`
+- `main_sweep_20261127/data/perf/peterson_plain_r7.txt`
+- `main_sweep_20261127/data/perf/peterson_plain_r8.txt`
+- `main_sweep_20261127/data/perf/peterson_plain_r9.txt`
+- `main_sweep_20261127/data/perf/peterson_seq_cst_r1.txt`
+- `main_sweep_20261127/data/perf/peterson_seq_cst_r10.txt`
+- `main_sweep_20261127/data/perf/peterson_seq_cst_r2.txt`
+- `main_sweep_20261127/data/perf/peterson_seq_cst_r3.txt`
+- `main_sweep_20261127/data/perf/peterson_seq_cst_r4.txt`
+- `main_sweep_20261127/data/perf/peterson_seq_cst_r5.txt`
+- `main_sweep_20261127/data/perf/peterson_seq_cst_r6.txt`
+- `main_sweep_20261127/data/perf/peterson_seq_cst_r7.txt`
+- `main_sweep_20261127/data/perf/peterson_seq_cst_r8.txt`
+- `main_sweep_20261127/data/perf/peterson_seq_cst_r9.txt`
+- `main_sweep_20261127/data/perf/peterson_volatile_r1.txt`
+- `main_sweep_20261127/data/perf/peterson_volatile_r10.txt`
+- `main_sweep_20261127/data/perf/peterson_volatile_r2.txt`
+- `main_sweep_20261127/data/perf/peterson_volatile_r3.txt`
+- `main_sweep_20261127/data/perf/peterson_volatile_r4.txt`
+- `main_sweep_20261127/data/perf/peterson_volatile_r5.txt`
+- `main_sweep_20261127/data/perf/peterson_volatile_r6.txt`
+- `main_sweep_20261127/data/perf/peterson_volatile_r7.txt`
+- `main_sweep_20261127/data/perf/peterson_volatile_r8.txt`
+- `main_sweep_20261127/data/perf/peterson_volatile_r9.txt`
+- `main_sweep_20261127/data/perf/pilot_serial_F0.1.txt`
+- `main_sweep_20261127/data/perf/pilot_serial_F0.5.txt`
+- `main_sweep_20261127/data/perf/pilot_serial_adjust_F0.1_r0.txt`
+- `main_sweep_20261127/data/perf/pilot_serial_adjust_F0.5_r0.txt`
+- `main_sweep_20261127/data/perf/race_F0.1_C64_N2_r1.txt`
+- `main_sweep_20261127/data/perf/race_F0.1_C64_N2_r2.txt`
+- `main_sweep_20261127/data/perf/race_F0.1_C64_N2_r3.txt`
+- `main_sweep_20261127/data/perf/race_F0.1_C64_N4_r1.txt`
+- `main_sweep_20261127/data/perf/race_F0.1_C64_N4_r2.txt`
+- `main_sweep_20261127/data/perf/race_F0.1_C64_N4_r3.txt`
+- `main_sweep_20261127/data/perf/race_F0.1_C64_N8_r1.txt`
+- `main_sweep_20261127/data/perf/race_F0.1_C64_N8_r2.txt`
+- `main_sweep_20261127/data/perf/race_F0.1_C64_N8_r3.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C16_N2_r1.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C16_N2_r2.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C16_N2_r3.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C16_N4_r1.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C16_N4_r2.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C16_N4_r3.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C16_N8_r1.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C16_N8_r2.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C16_N8_r3.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C64_N2_r1.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C64_N2_r2.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C64_N2_r3.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C64_N4_r1.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C64_N4_r2.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C64_N4_r3.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C64_N8_r1.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C64_N8_r2.txt`
+- `main_sweep_20261127/data/perf/race_F0.5_C64_N8_r3.txt`
+- `main_sweep_20261127/data/perf/serial_F0.1_r1.txt`
+- `main_sweep_20261127/data/perf/serial_F0.1_r2.txt`
+- `main_sweep_20261127/data/perf/serial_F0.1_r3.txt`
+- `main_sweep_20261127/data/perf/serial_F0.5_r1.txt`
+- `main_sweep_20261127/data/perf/serial_F0.5_r2.txt`
+- `main_sweep_20261127/data/perf/serial_F0.5_r3.txt`
+- `main_sweep_20261127/data/peterson.csv`
+- `main_sweep_20261127/data/race.csv`
+- `main_sweep_20261127/data/serial.csv`
+- `main_sweep_20261127/data/settings.json`
+- `main_sweep_20261127/figures/fairness.png`
+- `main_sweep_20261127/figures/fairness_ratio.png`
+- `main_sweep_20261127/figures/false_sharing.png`
+- `main_sweep_20261127/figures/handoff.png`
+- `main_sweep_20261127/figures/karp_flatt_F0.1.png`
+- `main_sweep_20261127/figures/karp_flatt_F0.5.png`
+- `main_sweep_20261127/figures/pause_comparison.png`
+- `main_sweep_20261127/figures/peterson.png`
+- `main_sweep_20261127/figures/race_losses_C16.png`
+- `main_sweep_20261127/figures/race_losses_C64.png`
+- `main_sweep_20261127/figures/speedup_F0.1.png`
+- `main_sweep_20261127/figures/speedup_F0.5.png`
+- `main_sweep_20261127/figures/uncontended_overhead.png`
+- `main_sweep_20261127/hardware/cache_linesize.txt`
+- `main_sweep_20261127/hardware/cpuinfo.txt`
+- `main_sweep_20261127/hardware/governor.txt`
+- `main_sweep_20261127/hardware/lscpu-e.txt`
+- `main_sweep_20261127/hardware/lscpu-extended.txt`
+- `main_sweep_20261127/hardware/lscpu.txt`
+- `main_sweep_20261127/hardware/nproc.txt`
+- `main_sweep_20261127/hardware/perf_probe.txt`
+- `main_sweep_20261127/hardware/taskset-mask.txt`
+- `main_sweep_20261127/hardware/uname.txt`
+- `main_sweep_20261127/src/benchmark`
+- `main_sweep_20261127/src/benchmark.c`
+- `main_sweep_20261127/src/benchmark_nopause`
+- `main_sweep_20261127/src/check_perf.sh`
+- `main_sweep_20261127/src/collect_results.py`
+- `main_sweep_20261127/src/plot_results.py`
+- `main_sweep_20261127/src/preflight.py`
+- `main_sweep_20261127/src/run_experiments.py`
+- `main_sweep_20261127/src/validate.py`
+- `main_sweep_20261127/session_conditions.txt`
+- `main_sweep_20261127/source_hashes.txt`
+- `main_sweep_20261127/preflight.log`
+- `main_sweep_20261127/sweep_console.log`
+- `main_sweep_20261127/validation_console.log`
+
+## Archived earlier sweeps (already in original HW1 folder)
+
+- `data/calibration.csv`
+- `data/derived_summary.csv`
+- `data/fairness.csv`
+- `data/fairness_medians.csv`
+- `data/false_sharing.csv`
+- `data/false_sharing_medians.csv`
+- `data/handoff.csv`
+- `data/handoff_medians.csv`
+- `data/H_table_F0.1.csv`
+- `data/H_table_F0.5.csv`
+- `data/main.csv`
+- `data/metadata.json`
+- `data/pause.csv`
+- `data/perf/calib_F0.1_starter.txt`
+- `data/perf/calib_F0.1_W10_r1.txt`
+- `data/perf/calib_F0.1_W10_r2.txt`
+- `data/perf/calib_F0.1_W10_r3.txt`
+- `data/perf/calib_F0.1_W11_r1.txt`
+- `data/perf/calib_F0.1_W11_r2.txt`
+- `data/perf/calib_F0.1_W11_r3.txt`
+- `data/perf/calib_F0.1_W12_r1.txt`
+- `data/perf/calib_F0.1_W12_r2.txt`
+- `data/perf/calib_F0.1_W12_r3.txt`
+- `data/perf/calib_F0.1_W14_r1.txt`
+- `data/perf/calib_F0.1_W14_r2.txt`
+- `data/perf/calib_F0.1_W14_r3.txt`
+- `data/perf/calib_F0.1_W18_r1.txt`
+- `data/perf/calib_F0.1_W18_r2.txt`
+- `data/perf/calib_F0.1_W18_r3.txt`
+- `data/perf/calib_F0.1_W1_r1.txt`
+- `data/perf/calib_F0.1_W1_r2.txt`
+- `data/perf/calib_F0.1_W1_r3.txt`
+- `data/perf/calib_F0.1_W2_r1.txt`
+- `data/perf/calib_F0.1_W2_r2.txt`
+- `data/perf/calib_F0.1_W2_r3.txt`
+- `data/perf/calib_F0.1_W3_r1.txt`
+- `data/perf/calib_F0.1_W3_r2.txt`
+- `data/perf/calib_F0.1_W3_r3.txt`
+- `data/perf/calib_F0.1_W4_r1.txt`
+- `data/perf/calib_F0.1_W4_r2.txt`
+- `data/perf/calib_F0.1_W4_r3.txt`
+- `data/perf/calib_F0.1_W6_r1.txt`
+- `data/perf/calib_F0.1_W6_r2.txt`
+- `data/perf/calib_F0.1_W6_r3.txt`
+- `data/perf/calib_F0.1_W7_r1.txt`
+- `data/perf/calib_F0.1_W7_r2.txt`
+- `data/perf/calib_F0.1_W7_r3.txt`
+- `data/perf/calib_F0.1_W8_r1.txt`
+- `data/perf/calib_F0.1_W8_r2.txt`
+- `data/perf/calib_F0.1_W8_r3.txt`
+- `data/perf/calib_F0.1_W9_r1.txt`
+- `data/perf/calib_F0.1_W9_r2.txt`
+- `data/perf/calib_F0.1_W9_r3.txt`
+- `data/perf/calib_F0.5_starter.txt`
+- `data/perf/calib_F0.5_W1_r1.txt`
+- `data/perf/calib_F0.5_W1_r2.txt`
+- `data/perf/calib_F0.5_W1_r3.txt`
+- `data/perf/calib_F0.5_W2_r1.txt`
+- `data/perf/calib_F0.5_W2_r2.txt`
+- `data/perf/calib_F0.5_W2_r3.txt`
+- `data/perf/calib_F0.5_W3_r1.txt`
+- `data/perf/calib_F0.5_W3_r2.txt`
+- `data/perf/calib_F0.5_W3_r3.txt`
+- `data/perf/calib_F0.5_W4_r1.txt`
+- `data/perf/calib_F0.5_W4_r2.txt`
+- `data/perf/calib_F0.5_W4_r3.txt`
+- `data/perf/fair_backoff_N16_r1.txt`
+- `data/perf/fair_backoff_N16_r2.txt`
+- `data/perf/fair_backoff_N16_r3.txt`
+- `data/perf/fair_backoff_N8_r1.txt`
+- `data/perf/fair_backoff_N8_r2.txt`
+- `data/perf/fair_backoff_N8_r3.txt`
+- `data/perf/fair_mutex_N16_r1.txt`
+- `data/perf/fair_mutex_N16_r2.txt`
+- `data/perf/fair_mutex_N16_r3.txt`
+- `data/perf/fair_mutex_N8_r1.txt`
+- `data/perf/fair_mutex_N8_r2.txt`
+- `data/perf/fair_mutex_N8_r3.txt`
+- `data/perf/fair_tas_N16_r1.txt`
+- `data/perf/fair_tas_N16_r2.txt`
+- `data/perf/fair_tas_N16_r3.txt`
+- `data/perf/fair_tas_N8_r1.txt`
+- `data/perf/fair_tas_N8_r2.txt`
+- `data/perf/fair_tas_N8_r3.txt`
+- `data/perf/fair_ticket_N16_r1.txt`
+- `data/perf/fair_ticket_N16_r2.txt`
+- `data/perf/fair_ticket_N16_r3.txt`
+- `data/perf/fair_ticket_N8_r1.txt`
+- `data/perf/fair_ticket_N8_r2.txt`
+- `data/perf/fair_ticket_N8_r3.txt`
+- `data/perf/fair_ttas_N16_r1.txt`
+- `data/perf/fair_ttas_N16_r2.txt`
+- `data/perf/fair_ttas_N16_r3.txt`
+- `data/perf/fair_ttas_N8_r1.txt`
+- `data/perf/fair_ttas_N8_r2.txt`
+- `data/perf/fair_ttas_N8_r3.txt`
+- `data/perf/false_packed_N2_r1.txt`
+- `data/perf/false_packed_N2_r2.txt`
+- `data/perf/false_packed_N2_r3.txt`
+- `data/perf/false_packed_N4_r1.txt`
+- `data/perf/false_packed_N4_r2.txt`
+- `data/perf/false_packed_N4_r3.txt`
+- `data/perf/false_packed_N8_r1.txt`
+- `data/perf/false_packed_N8_r2.txt`
+- `data/perf/false_packed_N8_r3.txt`
+- `data/perf/false_padded_N2_r1.txt`
+- `data/perf/false_padded_N2_r2.txt`
+- `data/perf/false_padded_N2_r3.txt`
+- `data/perf/false_padded_N4_r1.txt`
+- `data/perf/false_padded_N4_r2.txt`
+- `data/perf/false_padded_N4_r3.txt`
+- `data/perf/false_padded_N8_r1.txt`
+- `data/perf/false_padded_N8_r2.txt`
+- `data/perf/false_padded_N8_r3.txt`
+- `data/perf/handoff_same_socket_r1.txt`
+- `data/perf/handoff_same_socket_r2.txt`
+- `data/perf/handoff_same_socket_r3.txt`
+- `data/perf/handoff_smt_siblings_r1.txt`
+- `data/perf/handoff_smt_siblings_r2.txt`
+- `data/perf/handoff_smt_siblings_r3.txt`
+- `data/perf/handoff_unpinned_r1.txt`
+- `data/perf/handoff_unpinned_r2.txt`
+- `data/perf/handoff_unpinned_r3.txt`
+- `data/perf/main_F0.1_backoff_N16_r1.txt`
+- `data/perf/main_F0.1_backoff_N16_r2.txt`
+- `data/perf/main_F0.1_backoff_N16_r3.txt`
+- `data/perf/main_F0.1_backoff_N1_r1.txt`
+- `data/perf/main_F0.1_backoff_N1_r2.txt`
+- `data/perf/main_F0.1_backoff_N1_r3.txt`
+- `data/perf/main_F0.1_backoff_N2_r1.txt`
+- `data/perf/main_F0.1_backoff_N2_r2.txt`
+- `data/perf/main_F0.1_backoff_N2_r3.txt`
+- `data/perf/main_F0.1_backoff_N4_r1.txt`
+- `data/perf/main_F0.1_backoff_N4_r2.txt`
+- `data/perf/main_F0.1_backoff_N4_r3.txt`
+- `data/perf/main_F0.1_backoff_N8_r1.txt`
+- `data/perf/main_F0.1_backoff_N8_r2.txt`
+- `data/perf/main_F0.1_backoff_N8_r3.txt`
+- `data/perf/main_F0.1_mutex_N16_r1.txt`
+- `data/perf/main_F0.1_mutex_N16_r2.txt`
+- `data/perf/main_F0.1_mutex_N16_r3.txt`
+- `data/perf/main_F0.1_mutex_N1_r1.txt`
+- `data/perf/main_F0.1_mutex_N1_r2.txt`
+- `data/perf/main_F0.1_mutex_N1_r3.txt`
+- `data/perf/main_F0.1_mutex_N2_r1.txt`
+- `data/perf/main_F0.1_mutex_N2_r2.txt`
+- `data/perf/main_F0.1_mutex_N2_r3.txt`
+- `data/perf/main_F0.1_mutex_N4_r1.txt`
+- `data/perf/main_F0.1_mutex_N4_r2.txt`
+- `data/perf/main_F0.1_mutex_N4_r3.txt`
+- `data/perf/main_F0.1_mutex_N8_r1.txt`
+- `data/perf/main_F0.1_mutex_N8_r2.txt`
+- `data/perf/main_F0.1_mutex_N8_r3.txt`
+- `data/perf/main_F0.1_tas_N16_r1.txt`
+- `data/perf/main_F0.1_tas_N16_r2.txt`
+- `data/perf/main_F0.1_tas_N16_r3.txt`
+- `data/perf/main_F0.1_tas_N1_r1.txt`
+- `data/perf/main_F0.1_tas_N1_r2.txt`
+- `data/perf/main_F0.1_tas_N1_r3.txt`
+- `data/perf/main_F0.1_tas_N2_r1.txt`
+- `data/perf/main_F0.1_tas_N2_r2.txt`
+- `data/perf/main_F0.1_tas_N2_r3.txt`
+- `data/perf/main_F0.1_tas_N4_r1.txt`
+- `data/perf/main_F0.1_tas_N4_r2.txt`
+- `data/perf/main_F0.1_tas_N4_r3.txt`
+- `data/perf/main_F0.1_tas_N8_r1.txt`
+- `data/perf/main_F0.1_tas_N8_r2.txt`
+- `data/perf/main_F0.1_tas_N8_r3.txt`
+- `data/perf/main_F0.1_ticket_N16_r1.txt`
+- `data/perf/main_F0.1_ticket_N16_r2.txt`
+- `data/perf/main_F0.1_ticket_N16_r3.txt`
+- `data/perf/main_F0.1_ticket_N1_r1.txt`
+- `data/perf/main_F0.1_ticket_N1_r2.txt`
+- `data/perf/main_F0.1_ticket_N1_r3.txt`
+- `data/perf/main_F0.1_ticket_N2_r1.txt`
+- `data/perf/main_F0.1_ticket_N2_r2.txt`
+- `data/perf/main_F0.1_ticket_N2_r3.txt`
+- `data/perf/main_F0.1_ticket_N4_r1.txt`
+- `data/perf/main_F0.1_ticket_N4_r2.txt`
+- `data/perf/main_F0.1_ticket_N4_r3.txt`
+- `data/perf/main_F0.1_ticket_N8_r1.txt`
+- `data/perf/main_F0.1_ticket_N8_r2.txt`
+- `data/perf/main_F0.1_ticket_N8_r3.txt`
+- `data/perf/main_F0.1_ttas_N16_r1.txt`
+- `data/perf/main_F0.1_ttas_N16_r2.txt`
+- `data/perf/main_F0.1_ttas_N16_r3.txt`
+- `data/perf/main_F0.1_ttas_N1_r1.txt`
+- `data/perf/main_F0.1_ttas_N1_r2.txt`
+- `data/perf/main_F0.1_ttas_N1_r3.txt`
+- `data/perf/main_F0.1_ttas_N2_r1.txt`
+- `data/perf/main_F0.1_ttas_N2_r2.txt`
+- `data/perf/main_F0.1_ttas_N2_r3.txt`
+- `data/perf/main_F0.1_ttas_N4_r1.txt`
+- `data/perf/main_F0.1_ttas_N4_r2.txt`
+- `data/perf/main_F0.1_ttas_N4_r3.txt`
+- `data/perf/main_F0.1_ttas_N8_r1.txt`
+- `data/perf/main_F0.1_ttas_N8_r2.txt`
+- `data/perf/main_F0.1_ttas_N8_r3.txt`
+- `data/perf/main_F0.5_backoff_N16_r1.txt`
+- `data/perf/main_F0.5_backoff_N16_r2.txt`
+- `data/perf/main_F0.5_backoff_N16_r3.txt`
+- `data/perf/main_F0.5_backoff_N1_r1.txt`
+- `data/perf/main_F0.5_backoff_N1_r2.txt`
+- `data/perf/main_F0.5_backoff_N1_r3.txt`
+- `data/perf/main_F0.5_backoff_N2_r1.txt`
+- `data/perf/main_F0.5_backoff_N2_r2.txt`
+- `data/perf/main_F0.5_backoff_N2_r3.txt`
+- `data/perf/main_F0.5_backoff_N4_r1.txt`
+- `data/perf/main_F0.5_backoff_N4_r2.txt`
+- `data/perf/main_F0.5_backoff_N4_r3.txt`
+- `data/perf/main_F0.5_backoff_N8_r1.txt`
+- `data/perf/main_F0.5_backoff_N8_r2.txt`
+- `data/perf/main_F0.5_backoff_N8_r3.txt`
+- `data/perf/main_F0.5_mutex_N16_r1.txt`
+- `data/perf/main_F0.5_mutex_N16_r2.txt`
+- `data/perf/main_F0.5_mutex_N16_r3.txt`
+- `data/perf/main_F0.5_mutex_N1_r1.txt`
+- `data/perf/main_F0.5_mutex_N1_r2.txt`
+- `data/perf/main_F0.5_mutex_N1_r3.txt`
+- `data/perf/main_F0.5_mutex_N2_r1.txt`
+- `data/perf/main_F0.5_mutex_N2_r2.txt`
+- `data/perf/main_F0.5_mutex_N2_r3.txt`
+- `data/perf/main_F0.5_mutex_N4_r1.txt`
+- `data/perf/main_F0.5_mutex_N4_r2.txt`
+- `data/perf/main_F0.5_mutex_N4_r3.txt`
+- `data/perf/main_F0.5_mutex_N8_r1.txt`
+- `data/perf/main_F0.5_mutex_N8_r2.txt`
+- `data/perf/main_F0.5_mutex_N8_r3.txt`
+- `data/perf/main_F0.5_tas_N16_r1.txt`
+- `data/perf/main_F0.5_tas_N16_r2.txt`
+- `data/perf/main_F0.5_tas_N16_r3.txt`
+- `data/perf/main_F0.5_tas_N1_r1.txt`
+- `data/perf/main_F0.5_tas_N1_r2.txt`
+- `data/perf/main_F0.5_tas_N1_r3.txt`
+- `data/perf/main_F0.5_tas_N2_r1.txt`
+- `data/perf/main_F0.5_tas_N2_r2.txt`
+- `data/perf/main_F0.5_tas_N2_r3.txt`
+- `data/perf/main_F0.5_tas_N4_r1.txt`
+- `data/perf/main_F0.5_tas_N4_r2.txt`
+- `data/perf/main_F0.5_tas_N4_r3.txt`
+- `data/perf/main_F0.5_tas_N8_r1.txt`
+- `data/perf/main_F0.5_tas_N8_r2.txt`
+- `data/perf/main_F0.5_tas_N8_r3.txt`
+- `data/perf/main_F0.5_ticket_N16_r1.txt`
+- `data/perf/main_F0.5_ticket_N16_r2.txt`
+- `data/perf/main_F0.5_ticket_N16_r3.txt`
+- `data/perf/main_F0.5_ticket_N1_r1.txt`
+- `data/perf/main_F0.5_ticket_N1_r2.txt`
+- `data/perf/main_F0.5_ticket_N1_r3.txt`
+- `data/perf/main_F0.5_ticket_N2_r1.txt`
+- `data/perf/main_F0.5_ticket_N2_r2.txt`
+- `data/perf/main_F0.5_ticket_N2_r3.txt`
+- `data/perf/main_F0.5_ticket_N4_r1.txt`
+- `data/perf/main_F0.5_ticket_N4_r2.txt`
+- `data/perf/main_F0.5_ticket_N4_r3.txt`
+- `data/perf/main_F0.5_ticket_N8_r1.txt`
+- `data/perf/main_F0.5_ticket_N8_r2.txt`
+- `data/perf/main_F0.5_ticket_N8_r3.txt`
+- `data/perf/main_F0.5_ttas_N16_r1.txt`
+- `data/perf/main_F0.5_ttas_N16_r2.txt`
+- `data/perf/main_F0.5_ttas_N16_r3.txt`
+- `data/perf/main_F0.5_ttas_N1_r1.txt`
+- `data/perf/main_F0.5_ttas_N1_r2.txt`
+- `data/perf/main_F0.5_ttas_N1_r3.txt`
+- `data/perf/main_F0.5_ttas_N2_r1.txt`
+- `data/perf/main_F0.5_ttas_N2_r2.txt`
+- `data/perf/main_F0.5_ttas_N2_r3.txt`
+- `data/perf/main_F0.5_ttas_N4_r1.txt`
+- `data/perf/main_F0.5_ttas_N4_r2.txt`
+- `data/perf/main_F0.5_ttas_N4_r3.txt`
+- `data/perf/main_F0.5_ttas_N8_r1.txt`
+- `data/perf/main_F0.5_ttas_N8_r2.txt`
+- `data/perf/main_F0.5_ttas_N8_r3.txt`
+- `data/perf/pause_off_N16_r1.txt`
+- `data/perf/pause_off_N16_r2.txt`
+- `data/perf/pause_off_N16_r3.txt`
+- `data/perf/pause_off_N8_r1.txt`
+- `data/perf/pause_off_N8_r2.txt`
+- `data/perf/pause_off_N8_r3.txt`
+- `data/perf/pause_on_N16_r1.txt`
+- `data/perf/pause_on_N16_r2.txt`
+- `data/perf/pause_on_N16_r3.txt`
+- `data/perf/pause_on_N8_r1.txt`
+- `data/perf/pause_on_N8_r2.txt`
+- `data/perf/pause_on_N8_r3.txt`
+- `data/perf/peterson_plain_r1.txt`
+- `data/perf/peterson_plain_r10.txt`
+- `data/perf/peterson_plain_r2.txt`
+- `data/perf/peterson_plain_r3.txt`
+- `data/perf/peterson_plain_r4.txt`
+- `data/perf/peterson_plain_r5.txt`
+- `data/perf/peterson_plain_r6.txt`
+- `data/perf/peterson_plain_r7.txt`
+- `data/perf/peterson_plain_r8.txt`
+- `data/perf/peterson_plain_r9.txt`
+- `data/perf/peterson_seq_cst_r1.txt`
+- `data/perf/peterson_seq_cst_r10.txt`
+- `data/perf/peterson_seq_cst_r2.txt`
+- `data/perf/peterson_seq_cst_r3.txt`
+- `data/perf/peterson_seq_cst_r4.txt`
+- `data/perf/peterson_seq_cst_r5.txt`
+- `data/perf/peterson_seq_cst_r6.txt`
+- `data/perf/peterson_seq_cst_r7.txt`
+- `data/perf/peterson_seq_cst_r8.txt`
+- `data/perf/peterson_seq_cst_r9.txt`
+- `data/perf/peterson_volatile_r1.txt`
+- `data/perf/peterson_volatile_r10.txt`
+- `data/perf/peterson_volatile_r2.txt`
+- `data/perf/peterson_volatile_r3.txt`
+- `data/perf/peterson_volatile_r4.txt`
+- `data/perf/peterson_volatile_r5.txt`
+- `data/perf/peterson_volatile_r6.txt`
+- `data/perf/peterson_volatile_r7.txt`
+- `data/perf/peterson_volatile_r8.txt`
+- `data/perf/peterson_volatile_r9.txt`
+- `data/perf/pilot_serial_adjust_F0.1_r0.txt`
+- `data/perf/pilot_serial_adjust_F0.5_r0.txt`
+- `data/perf/pilot_serial_F0.1.txt`
+- `data/perf/pilot_serial_F0.5.txt`
+- `data/perf/race_F0.1_C64_N2_r1.txt`
+- `data/perf/race_F0.1_C64_N2_r2.txt`
+- `data/perf/race_F0.1_C64_N2_r3.txt`
+- `data/perf/race_F0.1_C64_N4_r1.txt`
+- `data/perf/race_F0.1_C64_N4_r2.txt`
+- `data/perf/race_F0.1_C64_N4_r3.txt`
+- `data/perf/race_F0.1_C64_N8_r1.txt`
+- `data/perf/race_F0.1_C64_N8_r2.txt`
+- `data/perf/race_F0.1_C64_N8_r3.txt`
+- `data/perf/race_F0.5_C16_N2_r1.txt`
+- `data/perf/race_F0.5_C16_N2_r2.txt`
+- `data/perf/race_F0.5_C16_N2_r3.txt`
+- `data/perf/race_F0.5_C16_N4_r1.txt`
+- `data/perf/race_F0.5_C16_N4_r2.txt`
+- `data/perf/race_F0.5_C16_N4_r3.txt`
+- `data/perf/race_F0.5_C16_N8_r1.txt`
+- `data/perf/race_F0.5_C16_N8_r2.txt`
+- `data/perf/race_F0.5_C16_N8_r3.txt`
+- `data/perf/race_F0.5_C64_N2_r1.txt`
+- `data/perf/race_F0.5_C64_N2_r2.txt`
+- `data/perf/race_F0.5_C64_N2_r3.txt`
+- `data/perf/race_F0.5_C64_N4_r1.txt`
+- `data/perf/race_F0.5_C64_N4_r2.txt`
+- `data/perf/race_F0.5_C64_N4_r3.txt`
+- `data/perf/race_F0.5_C64_N8_r1.txt`
+- `data/perf/race_F0.5_C64_N8_r2.txt`
+- `data/perf/race_F0.5_C64_N8_r3.txt`
+- `data/perf/serial_F0.1_r1.txt`
+- `data/perf/serial_F0.1_r2.txt`
+- `data/perf/serial_F0.1_r3.txt`
+- `data/perf/serial_F0.5_r1.txt`
+- `data/perf/serial_F0.5_r2.txt`
+- `data/perf/serial_F0.5_r3.txt`
+- `data/peterson.csv`
+- `data/race.csv`
+- `data/serial.csv`
+- `data/settings.json`
+- `data/VALIDATION.json`
+- `hardware/cache_linesize.txt`
+- `hardware/cpuinfo.txt`
+- `hardware/governor.txt`
+- `hardware/lscpu-e.txt`
+- `hardware/lscpu-extended.txt`
+- `hardware/lscpu.txt`
+- `hardware/nproc.txt`
+- `hardware/perf_probe.txt`
+- `hardware/taskset-mask.txt`
+- `hardware/uname.txt`
+- `overnight_run_20261124_010912/analysis/benchmark.s`
+- `overnight_run_20261124_010912/data/calibration.csv`
+- `overnight_run_20261124_010912/data/derived_summary.csv`
+- `overnight_run_20261124_010912/data/fairness.csv`
+- `overnight_run_20261124_010912/data/fairness_medians.csv`
+- `overnight_run_20261124_010912/data/false_sharing.csv`
+- `overnight_run_20261124_010912/data/false_sharing_medians.csv`
+- `overnight_run_20261124_010912/data/handoff.csv`
+- `overnight_run_20261124_010912/data/handoff_medians.csv`
+- `overnight_run_20261124_010912/data/H_table_F0.1.csv`
+- `overnight_run_20261124_010912/data/H_table_F0.5.csv`
+- `overnight_run_20261124_010912/data/main.csv`
+- `overnight_run_20261124_010912/data/metadata.json`
+- `overnight_run_20261124_010912/data/pause.csv`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_starter.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W10_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W10_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W10_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W11_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W11_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W11_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W12_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W12_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W12_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W13_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W13_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W13_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W15_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W15_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W15_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W20_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W20_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W20_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W3_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W3_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W3_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W5_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W5_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W5_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W7_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W7_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W7_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W9_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W9_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.1_W9_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_starter.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W3_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W3_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W3_r3.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/calib_F0.5_W4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/fair_backoff_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/fair_backoff_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/fair_backoff_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/fair_backoff_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/fair_backoff_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/fair_backoff_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/fair_mutex_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/fair_mutex_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/fair_mutex_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/fair_mutex_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/fair_mutex_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/fair_mutex_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/fair_tas_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/fair_tas_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/fair_tas_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/fair_tas_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/fair_tas_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/fair_tas_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ticket_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ticket_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ticket_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ticket_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ticket_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ticket_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ttas_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ttas_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ttas_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ttas_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ttas_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/fair_ttas_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/false_packed_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/false_packed_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/false_packed_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/false_packed_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/false_packed_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/false_packed_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/false_packed_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/false_packed_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/false_packed_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/false_padded_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/false_padded_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/false_padded_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/false_padded_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/false_padded_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/false_padded_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/false_padded_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/false_padded_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/false_padded_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/handoff_same_socket_r1.txt`
+- `overnight_run_20261124_010912/data/perf/handoff_same_socket_r2.txt`
+- `overnight_run_20261124_010912/data/perf/handoff_same_socket_r3.txt`
+- `overnight_run_20261124_010912/data/perf/handoff_smt_siblings_r1.txt`
+- `overnight_run_20261124_010912/data/perf/handoff_smt_siblings_r2.txt`
+- `overnight_run_20261124_010912/data/perf/handoff_smt_siblings_r3.txt`
+- `overnight_run_20261124_010912/data/perf/handoff_unpinned_r1.txt`
+- `overnight_run_20261124_010912/data/perf/handoff_unpinned_r2.txt`
+- `overnight_run_20261124_010912/data/perf/handoff_unpinned_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_backoff_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_mutex_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_tas_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ticket_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.1_ttas_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_backoff_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_mutex_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_tas_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ticket_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/main_F0.5_ttas_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/pause_off_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/pause_off_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/pause_off_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/pause_off_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/pause_off_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/pause_off_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/pause_on_N16_r1.txt`
+- `overnight_run_20261124_010912/data/perf/pause_on_N16_r2.txt`
+- `overnight_run_20261124_010912/data/perf/pause_on_N16_r3.txt`
+- `overnight_run_20261124_010912/data/perf/pause_on_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/pause_on_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/pause_on_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_plain_r1.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_plain_r10.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_plain_r2.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_plain_r3.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_plain_r4.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_plain_r5.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_plain_r6.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_plain_r7.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_plain_r8.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_plain_r9.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_seq_cst_r1.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_seq_cst_r10.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_seq_cst_r2.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_seq_cst_r3.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_seq_cst_r4.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_seq_cst_r5.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_seq_cst_r6.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_seq_cst_r7.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_seq_cst_r8.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_seq_cst_r9.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_volatile_r1.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_volatile_r10.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_volatile_r2.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_volatile_r3.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_volatile_r4.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_volatile_r5.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_volatile_r6.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_volatile_r7.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_volatile_r8.txt`
+- `overnight_run_20261124_010912/data/perf/peterson_volatile_r9.txt`
+- `overnight_run_20261124_010912/data/perf/pilot_serial_adjust_F0.1_r0.txt`
+- `overnight_run_20261124_010912/data/perf/pilot_serial_adjust_F0.5_r0.txt`
+- `overnight_run_20261124_010912/data/perf/pilot_serial_F0.1.txt`
+- `overnight_run_20261124_010912/data/perf/pilot_serial_F0.5.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.1_C64_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.1_C64_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.1_C64_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.1_C64_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.1_C64_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.1_C64_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.1_C64_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.1_C64_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.1_C64_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C16_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C16_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C16_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C16_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C16_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C16_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C16_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C16_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C16_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C64_N2_r1.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C64_N2_r2.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C64_N2_r3.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C64_N4_r1.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C64_N4_r2.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C64_N4_r3.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C64_N8_r1.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C64_N8_r2.txt`
+- `overnight_run_20261124_010912/data/perf/race_F0.5_C64_N8_r3.txt`
+- `overnight_run_20261124_010912/data/perf/serial_F0.1_r1.txt`
+- `overnight_run_20261124_010912/data/perf/serial_F0.1_r2.txt`
+- `overnight_run_20261124_010912/data/perf/serial_F0.1_r3.txt`
+- `overnight_run_20261124_010912/data/perf/serial_F0.5_r1.txt`
+- `overnight_run_20261124_010912/data/perf/serial_F0.5_r2.txt`
+- `overnight_run_20261124_010912/data/perf/serial_F0.5_r3.txt`
+- `overnight_run_20261124_010912/data/peterson.csv`
+- `overnight_run_20261124_010912/data/race.csv`
+- `overnight_run_20261124_010912/data/serial.csv`
+- `overnight_run_20261124_010912/data/settings.json`
+- `overnight_run_20261124_010912/data/VALIDATION.json`
+- `overnight_run_20261124_010912/figures/fairness.png`
+- `overnight_run_20261124_010912/figures/fairness_ratio.png`
+- `overnight_run_20261124_010912/figures/false_sharing.png`
+- `overnight_run_20261124_010912/figures/handoff.png`
+- `overnight_run_20261124_010912/figures/karp_flatt_F0.1.png`
+- `overnight_run_20261124_010912/figures/karp_flatt_F0.5.png`
+- `overnight_run_20261124_010912/figures/pause_comparison.png`
+- `overnight_run_20261124_010912/figures/peterson.png`
+- `overnight_run_20261124_010912/figures/race_losses_C16.png`
+- `overnight_run_20261124_010912/figures/race_losses_C64.png`
+- `overnight_run_20261124_010912/figures/speedup_F0.1.png`
+- `overnight_run_20261124_010912/figures/speedup_F0.5.png`
+- `overnight_run_20261124_010912/figures/uncontended_overhead.png`
+- `overnight_run_20261124_010912/FIGURE_INDEX.md`
+- `overnight_run_20261124_010912/hardware/cache_linesize.txt`
+- `overnight_run_20261124_010912/hardware/cpuinfo.txt`
+- `overnight_run_20261124_010912/hardware/governor.txt`
+- `overnight_run_20261124_010912/hardware/lscpu-e.txt`
+- `overnight_run_20261124_010912/hardware/lscpu-extended.txt`
+- `overnight_run_20261124_010912/hardware/lscpu.txt`
+- `overnight_run_20261124_010912/hardware/nproc.txt`
+- `overnight_run_20261124_010912/hardware/perf_probe.txt`
+- `overnight_run_20261124_010912/hardware/preflight_terminal.txt`
+- `overnight_run_20261124_010912/hardware/taskset-mask.txt`
+- `overnight_run_20261124_010912/hardware/uname.txt`
+- `overnight_run_20261124_010912/Makefile`
+- `overnight_run_20261124_010912/PREDICTIONS.md`
+- `overnight_run_20261124_010912/requirements.txt`
+- `overnight_run_20261124_010912/src/benchmark`
+- `overnight_run_20261124_010912/src/benchmark.c`
+- `overnight_run_20261124_010912/src/benchmark_nopause`
+- `overnight_run_20261124_010912/src/check_perf.sh`
+- `overnight_run_20261124_010912/src/collect_results.py`
+- `overnight_run_20261124_010912/src/plot_results.py`
+- `overnight_run_20261124_010912/src/preflight.py`
+- `overnight_run_20261124_010912/src/run_experiments.py`
+- `overnight_run_20261124_010912/src/validate.py`
+- `overnight_run_20261124_010912/src/__pycache__/run_experiments.cpython-312.pyc`
+- `overnight_run_20261124_010912/sweep_console.log`
+
+## November 26 diagnostic archives (separate from main results)
+
+
+### extra_results/20261126_230908_756894.zip
+
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,1_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,1_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,1_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,2_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,2_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,2_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,4_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,4_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,4_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,6_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,6_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/compute_0,6_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,1_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,1_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,1_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,2_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,2_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,2_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,4_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,4_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,4_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,6_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,6_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_0,6_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_unpinned_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_unpinned_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E10/handoff_unpinned_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E9/compute_0,1,2,3,4,5,6,7_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E9/compute_0,1,2,3,4,5,6,7_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E9/compute_0,1,2,3,4,5,6,7_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E9/compute_0,2,4,6_r1.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E9/compute_0,2,4,6_r2.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/E9/compute_0,2,4,6_r3.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/aligned_lock.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/atomic_total.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/cost.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/cost_store.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/fair_cap16.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/fair_cap256.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/fair_trace.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/fence.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/generate.py`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/holder_delay.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/layout.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/no_bookkeeping.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/original.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/pinned.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/private_only.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/race_overlap.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/run.py`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/sample_trace.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/build/ticket_store.c`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/commands.jsonl`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/compile/original.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/compile/private.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/environment/cacheline.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/environment/gcc.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/environment/governor.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/environment/lscpu.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/environment/lscpu_e.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/environment/mem.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/environment/perf_probe_0.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/environment/quota.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/environment/uname.txt`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/metadata.json`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/runs.jsonl`
+- `extra_results/20261126_230908_756894.zip :: 20261126_230908_756894/summary.csv`
+
+### extra_results/20261126_231006_374620.zip
+
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_backoff_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_backoff_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_backoff_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_mutex_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_mutex_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_mutex_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_tas_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_tas_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_tas_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_ticket_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_ticket_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_ticket_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_ttas_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_ttas_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/baseline_ttas_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_backoff_r1.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_backoff_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_backoff_r2.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_backoff_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_backoff_r3.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_backoff_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_mutex_r1.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_mutex_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_mutex_r2.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_mutex_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_mutex_r3.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_mutex_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_serial_r1.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_serial_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_serial_r2.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_serial_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_serial_r3.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_serial_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_tas_r1.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_tas_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_tas_r2.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_tas_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_tas_r3.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_tas_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_r1.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_r2.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_r3.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_store_r1.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_store_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_store_r2.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_store_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_store_r3.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ticket_store_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ttas_r1.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ttas_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ttas_r2.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ttas_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ttas_r3.perf`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/cost_ttas_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_backoff_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_backoff_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_backoff_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_mutex_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_mutex_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_mutex_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_serial_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_serial_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_serial_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_tas_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_tas_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_tas_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_ticket_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_ticket_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_ticket_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_ttas_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_ttas_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/main_ttas_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_correct_N1_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_correct_N1_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_correct_N1_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_correct_N2_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_correct_N2_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_correct_N2_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_correct_N8_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_correct_N8_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_correct_N8_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_fair_N1_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_fair_N1_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_fair_N1_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_fair_N2_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_fair_N2_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_fair_N2_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_fair_N8_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_fair_N8_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E3/store_fair_N8_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/cal_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_backoff_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_mutex_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_tas_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ticket_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/no_bookkeeping_ttas_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_backoff_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_mutex_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_tas_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ticket_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C0_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C0_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C0_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C128_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C128_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C128_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C16_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C16_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C16_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/original_ttas_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_backoff_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_backoff_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_backoff_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_mutex_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_mutex_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_mutex_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_tas_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_tas_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_tas_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_ticket_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_ticket_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_ticket_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_ttas_C64_r1.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_ttas_C64_r2.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/E6/sample_ttas_C64_r3.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/aligned_lock.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/atomic_total.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/cost.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/cost_store.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/fair_cap16.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/fair_cap256.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/fair_trace.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/fence.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/generate.py`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/holder_delay.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/layout.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/no_bookkeeping.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/original.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/pinned.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/private_only.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/race_overlap.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/run.py`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/sample_trace.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/ticket_store.c`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/build/ticket_store.s`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/commands.jsonl`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/compile/cost.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/compile/cost_store.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/compile/no_bookkeeping.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/compile/original.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/compile/sample_trace.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/compile/ticket_store.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/compile/ticket_store_asm.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/environment/cacheline.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/environment/gcc.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/environment/governor.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/environment/lscpu.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/environment/lscpu_e.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/environment/mem.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/environment/perf_probe_0.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/environment/quota.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/environment/uname.txt`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/metadata.json`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/runs.jsonl`
+- `extra_results/20261126_231006_374620.zip :: 20261126_231006_374620/summary.csv`
+
+### extra_results/20261126_231759_521149.zip
+
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap16_backoff_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap16_backoff_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap16_backoff_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap16_backoff_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap16_backoff_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap16_backoff_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap256_backoff_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap256_backoff_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap256_backoff_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap256_backoff_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap256_backoff_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_cap256_backoff_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_backoff_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_backoff_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_backoff_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_backoff_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_backoff_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_backoff_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_mutex_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_mutex_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_mutex_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_mutex_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_mutex_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_mutex_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_tas_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_tas_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_tas_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_tas_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_tas_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_tas_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ticket_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ticket_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ticket_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ticket_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ticket_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ticket_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ttas_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ttas_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ttas_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ttas_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ttas_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E4/fair_trace_ttas_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N16_r1.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N16_r2.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N16_r3.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N8_r1.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N8_r2.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N8_r3.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/nopause_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N16_r1.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N16_r2.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N16_r3.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N8_r1.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N8_r2.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N8_r3.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/original_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,1_r1.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,1_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,1_r2.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,1_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,1_r3.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,1_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,2_r1.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,2_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,2_r2.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,2_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,2_r3.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_0,2_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,1_r1.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,1_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,1_r2.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,1_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,1_r3.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,1_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,2_r1.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,2_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,2_r2.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,2_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,2_r3.perf`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E5/pinned_off_0,2_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_backoff_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_backoff_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_backoff_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_backoff_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_backoff_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_backoff_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_mutex_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_mutex_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_mutex_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_mutex_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_mutex_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_mutex_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_tas_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_tas_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_tas_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_tas_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_tas_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_tas_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ticket_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ticket_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ticket_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ticket_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ticket_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ticket_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ttas_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ttas_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ttas_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ttas_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ttas_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/fair_trace_ttas_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_backoff_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_backoff_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_backoff_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_backoff_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_backoff_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_backoff_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_mutex_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_mutex_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_mutex_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_mutex_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_mutex_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_mutex_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_tas_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_tas_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_tas_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_tas_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_tas_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_tas_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ticket_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ticket_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ticket_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ticket_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ticket_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ticket_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ttas_N16_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ttas_N16_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ttas_N16_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ttas_N8_r1.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ttas_N8_r2.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/holder_delay_ttas_N8_r3.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/mutex_futex.trace`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/mutex_futex.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/E7/sched_probe.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/aligned_lock.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/atomic_total.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/cost.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/cost_store.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/fair_cap16.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/fair_cap256.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/fair_trace.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/fence.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/generate.py`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/holder_delay.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/layout.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/no_bookkeeping.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/original.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/pinned.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/private_only.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/race_overlap.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/run.py`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/sample_trace.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/build/ticket_store.c`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/commands.jsonl`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/compile/fair_cap16.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/compile/fair_cap256.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/compile/fair_trace.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/compile/holder_delay.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/compile/nopause.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/compile/original.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/compile/pinned.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/compile/pinned_off.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/environment/cacheline.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/environment/gcc.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/environment/governor.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/environment/lscpu.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/environment/lscpu_e.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/environment/mem.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/environment/perf_probe_0.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/environment/quota.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/environment/uname.txt`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/metadata.json`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/runs.jsonl`
+- `extra_results/20261126_231759_521149.zip :: 20261126_231759_521149/summary.csv`
+
+### extra_results/20261126_232259_342267.zip
+
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E11/aligned_lock_ttas_N8_r1.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E11/aligned_lock_ttas_N8_r2.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E11/aligned_lock_ttas_N8_r3.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E11/layout.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E11/original_ttas_N8_r1.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E11/original_ttas_N8_r2.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E11/original_ttas_N8_r3.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E11/symbols.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E11/symbols_aligned.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/fence_volatile_r1.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/fence_volatile_r10.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/fence_volatile_r2.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/fence_volatile_r3.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/fence_volatile_r4.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/fence_volatile_r5.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/fence_volatile_r6.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/fence_volatile_r7.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/fence_volatile_r8.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/fence_volatile_r9.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_plain_r1.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_plain_r10.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_plain_r2.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_plain_r3.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_plain_r4.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_plain_r5.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_plain_r6.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_plain_r7.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_plain_r8.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_plain_r9.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_seq_cst_r1.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_seq_cst_r10.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_seq_cst_r2.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_seq_cst_r3.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_seq_cst_r4.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_seq_cst_r5.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_seq_cst_r6.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_seq_cst_r7.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_seq_cst_r8.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_seq_cst_r9.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_volatile_r1.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_volatile_r10.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_volatile_r2.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_volatile_r3.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_volatile_r4.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_volatile_r5.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_volatile_r6.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_volatile_r7.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_volatile_r8.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/nopause_volatile_r9.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_plain_r1.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_plain_r10.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_plain_r2.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_plain_r3.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_plain_r4.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_plain_r5.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_plain_r6.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_plain_r7.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_plain_r8.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_plain_r9.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_seq_cst_r1.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_seq_cst_r10.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_seq_cst_r2.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_seq_cst_r3.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_seq_cst_r4.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_seq_cst_r5.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_seq_cst_r6.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_seq_cst_r7.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_seq_cst_r8.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_seq_cst_r9.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_volatile_r1.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_volatile_r10.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_volatile_r2.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_volatile_r3.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_volatile_r4.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_volatile_r5.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_volatile_r6.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_volatile_r7.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_volatile_r8.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/E2/original_volatile_r9.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/aligned_lock.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/atomic_total.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/cost.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/cost_store.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/fair_cap16.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/fair_cap256.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/fair_trace.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/fence.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/generate.py`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/holder_delay.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/layout.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/no_bookkeeping.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/original.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/peterson_off.s`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/peterson_on.s`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/pinned.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/private_only.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/race_overlap.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/run.py`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/sample_trace.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/build/ticket_store.c`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/commands.jsonl`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/compile/aligned_lock.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/compile/fence.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/compile/layout.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/compile/nopause.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/compile/original.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/compile/peterson_off_asm.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/compile/peterson_on_asm.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/environment/cacheline.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/environment/gcc.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/environment/governor.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/environment/lscpu.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/environment/lscpu_e.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/environment/mem.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/environment/perf_probe_0.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/environment/quota.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/environment/uname.txt`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/metadata.json`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/runs.jsonl`
+- `extra_results/20261126_232259_342267.zip :: 20261126_232259_342267/summary.csv`
+
+### extra_results/20261126_233932_410724.zip
+
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C16_N2_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C16_N2_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C16_N2_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C16_N4_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C16_N4_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C16_N4_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C16_N8_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C16_N8_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C16_N8_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C64_N2_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C64_N2_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C64_N2_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C64_N4_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C64_N4_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C64_N4_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C64_N8_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C64_N8_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/atomic_total_C64_N8_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C16_N2_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C16_N2_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C16_N2_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C16_N4_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C16_N4_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C16_N4_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C16_N8_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C16_N8_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C16_N8_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C64_N2_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C64_N2_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C64_N2_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C64_N4_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C64_N4_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C64_N4_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C64_N8_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C64_N8_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/original_C64_N8_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C16_N2_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C16_N2_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C16_N2_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C16_N4_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C16_N4_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C16_N4_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C16_N8_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C16_N8_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C16_N8_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C64_N2_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C64_N2_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C64_N2_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C64_N4_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C64_N4_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C64_N4_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C64_N8_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C64_N8_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split0_C64_N8_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C16_N2_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C16_N2_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C16_N2_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C16_N4_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C16_N4_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C16_N4_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C16_N8_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C16_N8_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C16_N8_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C64_N2_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C64_N2_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C64_N2_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C64_N4_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C64_N4_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C64_N4_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C64_N8_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C64_N8_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E1/overlap_split1_C64_N8_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_backoff_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_backoff_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_backoff_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_mutex_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_mutex_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_mutex_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_tas_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_tas_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_tas_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_ticket_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_ticket_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_ticket_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_ttas_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_ttas_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/cal_ttas_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_backoff_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_backoff_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_backoff_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_mutex_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_mutex_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_mutex_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_tas_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_tas_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_tas_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_ticket_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_ticket_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_ticket_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_ttas_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_ttas_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/main_ttas_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_backoff_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_backoff_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_backoff_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_mutex_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_mutex_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_mutex_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_tas_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_tas_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_tas_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_ticket_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_ticket_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_ticket_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_ttas_r1.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_ttas_r2.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/E8/serial_ttas_r3.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/aligned_lock.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/atomic_total.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/cost.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/cost_store.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/fair_cap16.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/fair_cap256.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/fair_trace.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/fence.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/generate.py`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/holder_delay.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/layout.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/no_bookkeeping.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/original.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/pinned.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/private_only.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/race_overlap.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/run.py`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/sample_trace.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/build/ticket_store.c`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/commands.jsonl`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/compile/atomic_total.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/compile/original.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/compile/overlap.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/environment/cacheline.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/environment/gcc.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/environment/governor.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/environment/lscpu.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/environment/lscpu_e.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/environment/mem.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/environment/perf_probe_0.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/environment/quota.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/environment/uname.txt`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/metadata.json`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/runs.jsonl`
+- `extra_results/20261126_233932_410724.zip :: 20261126_233932_410724/summary.csv`
+
+## Presentation plots (derived from raw data, not new measurements)
+
+- `figures/main_sweep_20261127/FIGURE_INDEX.md`
+- `figures/main_sweep_20261127/H_table_F0.1.csv`
+- `figures/main_sweep_20261127/H_table_F0.5.csv`
+- `figures/main_sweep_20261127/derived_summary.csv`
+- `figures/main_sweep_20261127/fairness.png`
+- `figures/main_sweep_20261127/fairness_medians.csv`
+- `figures/main_sweep_20261127/fairness_ratio.png`
+- `figures/main_sweep_20261127/false_sharing.png`
+- `figures/main_sweep_20261127/false_sharing_medians.csv`
+- `figures/main_sweep_20261127/handoff.png`
+- `figures/main_sweep_20261127/handoff_medians.csv`
+- `figures/main_sweep_20261127/karp_flatt_F0.1.png`
+- `figures/main_sweep_20261127/karp_flatt_F0.5.png`
+- `figures/main_sweep_20261127/pause_comparison.png`
+- `figures/main_sweep_20261127/peterson.png`
+- `figures/main_sweep_20261127/race_losses_C16.png`
+- `figures/main_sweep_20261127/race_losses_C64.png`
+- `figures/main_sweep_20261127/speedup_F0.1.png`
+- `figures/main_sweep_20261127/speedup_F0.5.png`
+- `figures/main_sweep_20261127/uncontended_overhead.png`
+- `figures/diagnostics/diag_cost.png`
+- `figures/diagnostics/diag_cost.svg`
+- `figures/diagnostics/diag_handoff.png`
+- `figures/diagnostics/diag_handoff.svg`
+- `figures/diagnostics/diag_holder.png`
+- `figures/diagnostics/diag_holder.svg`
+- `figures/diagnostics/diag_layout.png`
+- `figures/diagnostics/diag_layout.svg`
+- `figures/diagnostics/diag_peterson.png`
+- `figures/diagnostics/diag_peterson.svg`
+- `figures/diagnostics/diag_private.png`
+- `figures/diagnostics/diag_private.svg`
+- `figures/diagnostics/diag_race.png`
+- `figures/diagnostics/diag_race.svg`
+- `figures/diagnostics/diagnostic_figure_values.csv`
+
+## Additional submission-review files
+
+- `figures/main_sweep_20261127/calibration_candidates.csv`: candidate F values extracted from original calibration logs, including source log filename.
+- `extra_experiments/fairness_followup.py`: separate checked fairness and hand-off runner (not measured).
+- `docs/VALIDATION.md (and archived FAIRNESS_FOLLOWUP.md)`: protocol, commands and expected evidence.
+- `fairness_followup_results/`: generated locally only after user runs the follow-up.
+
+- `timeout_followup_results/20261127_161756_881417.zip`: six 60-second `SIGALRM` timed-region timeout verification runs for ticket lock at N=16.
+- Note on missing follow-up plotter: `extra_experiments/plot_fairness_followup.py` and `figures/fairness_followup/` are not present on disk; Figures D8–D10 exist embedded in `Report.docx` alongside the raw/median data in `fairness_followup_results/20261127_024628_774399.zip`.
