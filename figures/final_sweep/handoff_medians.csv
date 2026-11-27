@@ -1,0 +1,4 @@
+placement,ns_per_acquisition,ns_per_transition,total
+same_socket,48.8589776021222,,20473145.0
+smt_siblings,61.74156157818315,,16202378.0
+unpinned,56.68273812080691,,17669403.0
