@@ -1,0 +1,89 @@
+python3 src/preflight.py
+PARALLEL PROCESSING HW1 -- HARDWARE PREFLIGHT
+Python: 3.12.3 platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7]
+H by current affinity: 8
+
+$ nproc 
+ 8
+
+$ lscpu 
+ Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Core(TM) i7-4790 CPU @ 3.60GHz
+CPU family:                              6
+Model:                                   60
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                3
+BogoMIPS:                                7183.36
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm pti ssbd ibrs ibpb stibp fsgsbase bmi1 avx2 smep bmi2 erms invpcid xsaveopt md_clear flush_l1d arch_capabilities
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                1 MiB (4 instances)
+L3 cache:                                8 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-7
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             KVM: Mitigation: VMX unsupported
+Vulnerability L1tf:                      Mitigation; PTE Inversion
+Vulnerability Mds:                       Mitigation; Clear CPU buffers; SMT Host state unknown
+Vulnerability Meltdown:                  Mitigation; PTI
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Retpoline
+Vulnerability Srbds:                     Unknown: Dependent on hypervisor status
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+$ lscpu -e=CPU,CORE,SOCKET,NODE,MAXMHZ,ONLINE 
+ CPU CORE SOCKET NODE MAXMHZ ONLINE
+  0    0      0    0      -    yes
+  1    0      0    0      -    yes
+  2    1      0    0      -    yes
+  3    1      0    0      -    yes
+  4    2      0    0      -    yes
+  5    2      0    0      -    yes
+  6    3      0    0      -    yes
+  7    3      0    0      -    yes
+
+$ getconf LEVEL1_DCACHE_LINESIZE 
+ 64
+
+$ bash -lc cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor 2>&1 
+ cat: /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor: No such file or directory
+gcc: /usr/bin/gcc
+make: /usr/bin/make
+taskset: /usr/bin/taskset
+perf: /usr/bin/perf
+python3: /usr/bin/python3
+lscpu: /usr/bin/lscpu
+Actual runnable perf binary: /usr/lib/linux-tools-6.8.0-151/perf
+matplotlib: installed 3.6.3
+pandas: installed 2.1.4
+numpy: installed 1.26.4
+
+CHECK MANUALLY:
+1. Native bare metal, VM, or WSL? Document accurately.
+2. Intel hybrid? Identify P-core logical CPU IDs, and use ONLY those with taskset -c.
+3. SMT siblings: identical CORE/SOCKET in lscpu -e; cross-core: distinct CORE, same SOCKET.
+4. NUMA second socket? If not present, classify comparison as unavailable.
+5. Close heavy processes. Choose a stable CPU frequency governor if permitted.
+6. Record prediction paragraphs before starting Task 4; do not edit afterward.
+7. If perf fails because of permissions, ask the machine owner for safe perf_event_paranoid access; do not invent readings.

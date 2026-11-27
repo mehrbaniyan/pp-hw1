@@ -1,0 +1,22 @@
+{
+  "groups": [
+    "E2",
+    "E11"
+  ],
+  "source_sha256": "cc70844b11174b8d54bd7a3dcbbd5cce21510f813ca637b2e1b311cf1d96f8b1",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "started": "2026-11-26T23:22:59.346051+03:30",
+  "override": false,
+  "perf": "/usr/lib/linux-tools-6.8.0-151/perf",
+  "finished": "2026-11-26T23:33:35.194985+03:30"
+}

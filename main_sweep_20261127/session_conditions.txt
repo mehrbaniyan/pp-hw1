@@ -1,0 +1,12 @@
+Measurement started: 2026-11-27T00:47:07+03:30
+Platform: Windows with WSL2
+Processor: Intel Core i7-4790
+Browser: Closed
+Telegram: Closed
+Windscribe: Closed
+Other heavy applications: Closed
+Windows power plan: Unchanged
+CPU affinity: 0-7
+Original predictions: Unmodified
+Purpose: Repeat measurements under browser-closed conditions
+2026-11-27T01:49:25+03:30

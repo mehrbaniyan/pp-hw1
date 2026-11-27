@@ -1,0 +1,3 @@
+$ gcc -O2 -g -std=c11 -Wall -Wextra -Wno-unused-variable -pthread -DUSE_PAUSE /mnt/d/PHD/PP/HW1/extra_experiments/race_overlap.c -o /mnt/d/PHD/PP/HW1/extra_results/20261126_233932_410724/build/overlap -lm
+
+RUN_STATUS=completed EXIT_CODE=0

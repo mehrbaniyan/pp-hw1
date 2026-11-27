@@ -1,0 +1,13 @@
+pause,N,F,run,time_s,ok,csw,task_clock_ms,region_csw,region_task_clock_ms,perf_csw,perf_task_clock_ms,status,counter_source
+on,8,0.1,1,1.072534614,1,59,11729.16,59,8338.582,,11729.16,ok,perf_partial_getrusage_fallback
+on,8,0.1,2,1.074432344,1,46,11616.45,46,8228.005,,11616.45,ok,perf_partial_getrusage_fallback
+on,8,0.1,3,1.068786202,1,46,11650.98,46,8274.95,,11650.98,ok,perf_partial_getrusage_fallback
+on,16,0.1,1,1.823208691,1,2224,17763.03,2224,14204.105,,17763.03,ok,perf_partial_getrusage_fallback
+on,16,0.1,2,1.686268713,1,1962,16735.14,1962,13070.955,,16735.14,ok,perf_partial_getrusage_fallback
+on,16,0.1,3,1.599606067,1,1641,15733.4,1641,12335.553,,15733.4,ok,perf_partial_getrusage_fallback
+off,8,0.1,1,1.089334295,1,51,12050.34,51,8601.536,,12050.34,ok,perf_partial_getrusage_fallback
+off,8,0.1,2,1.143124681,1,55,12453.03,55,8979.679,,12453.03,ok,perf_partial_getrusage_fallback
+off,8,0.1,3,1.094173,1,61,11869.7,61,8490.684,,11869.7,ok,perf_partial_getrusage_fallback
+off,16,0.1,1,1.876843015,1,1872,17830.08,1872,14185.48,,17830.08,ok,perf_partial_getrusage_fallback
+off,16,0.1,2,1.907883929,1,1989,18280.47,1989,14605.521,,18280.47,ok,perf_partial_getrusage_fallback
+off,16,0.1,3,1.900817285,1,2086,18315.19,2086,14676.763,,18315.19,ok,perf_partial_getrusage_fallback

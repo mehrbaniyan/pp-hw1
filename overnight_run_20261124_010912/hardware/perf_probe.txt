@@ -1,0 +1,21 @@
+RUNNABLE PERF EXECUTABLE: /usr/lib/linux-tools-6.8.0-151/perf
+
+task-clock: available; exit=0
+0.40,msec,task-clock:u,403200,100.00,0.486,CPUs utilized
+
+
+context-switches: unavailable for reliable kernel scheduling counts; use getrusage fallback; exit=0
+0,,context-switches:u,23606300,100.00,,
+
+
+cycles: available; exit=0
+294623,,cycles:u,450500,100.00,,
+
+
+instructions: available; exit=0
+149900,,instructions:u,396000,100.00,,
+
+
+cache-misses: available; exit=0
+605,,cache-misses:u,340000,100.00,,
+

@@ -1,0 +1,113 @@
+{
+  "mode": "FULL",
+  "H": 8,
+  "selected_cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "counter_source": "perf_plus_getrusage_context_switches",
+  "main": {
+    "actual": 150,
+    "expected": 150,
+    "missing": [],
+    "duplicate_rows": 0,
+    "complete": true
+  },
+  "serial": {
+    "actual": 6,
+    "expected": 6,
+    "missing": [],
+    "duplicate_rows": 0,
+    "complete": true
+  },
+  "race": {
+    "actual": 27,
+    "expected": 27,
+    "missing": [],
+    "duplicate_rows": 0,
+    "complete": true
+  },
+  "peterson": {
+    "actual": 30,
+    "expected": 30,
+    "missing": [],
+    "duplicate_rows": 0,
+    "complete": true
+  },
+  "fairness": {
+    "actual": 30,
+    "expected": 30,
+    "missing": [],
+    "duplicate_rows": 0,
+    "complete": true
+  },
+  "pause": {
+    "actual": 12,
+    "expected": 12,
+    "missing": [],
+    "duplicate_rows": 0,
+    "complete": true
+  },
+  "false_sharing": {
+    "actual": 18,
+    "expected": 18,
+    "missing": [],
+    "duplicate_rows": 0,
+    "complete": true
+  },
+  "handoff": {
+    "actual": 9,
+    "expected": 9,
+    "missing": [],
+    "duplicate_rows": 0,
+    "complete": true
+  },
+  "calibration": [
+    {
+      "target": "0.5",
+      "W": "1",
+      "C": "64",
+      "measured": 0.5084182,
+      "within_0_05": true
+    },
+    {
+      "target": "0.1",
+      "W": "9",
+      "C": "64",
+      "measured": 0.1018081,
+      "within_0_05": true
+    }
+  ],
+  "calibration_pass": true,
+  "serial_at_least_2s": true,
+  "main_timeouts": 6,
+  "main_non_timeout_failures": [],
+  "main_non_timeout_correct": true,
+  "seq_cst_correct_runs": 10,
+  "intentional_undefined_behavior": "Plain/volatile Peterson and no-lock are intentionally data-racy; nondeterministic correctness is not a compliance requirement.",
+  "predictions_hash_matches": true,
+  "per_run_logs": 339,
+  "assembly_exists": true,
+  "perf_events": [
+    "task-clock",
+    "cycles",
+    "instructions",
+    "cache-misses"
+  ],
+  "pinned_handoff_mismatches": [],
+  "core_checks_pass": true,
+  "review_manually": [
+    "Check whether selected CPU IDs are all verified P-core hardware threads on a hybrid CPU",
+    "Check physical SMT/socket topology and justify unavailable placements",
+    "Check perf availability, task-clock/context-switch interpretation and raw event values",
+    "Explain each result using measured evidence: I saw / because / checked by",
+    "Review compiler assembly, oral defense, prediction timing and source code",
+    "Time-out rows count as recorded findings, not missing performance estimates"
+  ]
+}

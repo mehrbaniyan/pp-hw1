@@ -1,0 +1,21 @@
+python3 src/run_experiments.py --full
+Mode=FULL, H=8, CPUs=[0, 1, 2, 3, 4, 5, 6, 7], perf events=['task-clock', 'cycles', 'instructions', 'cache-misses']
+F target 0.5, W=1, measured F=0.5105
+Serial settings: 0.5 {'W': 1, 'C': 64, 'iters': 22728971, 'calibrated_F': 0.5105251, 'pilot_serial_s': 3.267136523}
+F target 0.1, W=9, measured F=0.1047
+Serial settings: 0.1 {'W': 9, 'C': 64, 'iters': 4986545, 'calibrated_F': 0.1046826, 'pilot_serial_s': 3.333503435}
+Peterson plain complete
+Peterson volatile complete
+Peterson seq_cst complete
+Main complete: 0.5 tas
+Main complete: 0.5 ttas
+Main complete: 0.5 backoff
+Main complete: 0.5 ticket
+Main complete: 0.5 mutex
+Main complete: 0.1 tas
+Main complete: 0.1 ttas
+Main complete: 0.1 backoff
+Main complete: 0.1 ticket
+Main complete: 0.1 mutex
+
+Data collection complete. Next: make plots; make asm; make validate; make collect

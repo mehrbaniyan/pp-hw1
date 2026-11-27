@@ -1,0 +1,100 @@
+Perf diagnostics: 2026-11-23T22:48:12+03:30
+Machine: Linux DESKTOP-9NF5KGE 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+=== Environment ===
+Environment: WSL or Microsoft Linux kernel
+CPU model: model name	: Intel(R) Core(TM) i7-4790 CPU @ 3.60GHz
+perf_event_paranoid: 2
+PMU devices: breakpoint cpu kprobe msr power software tracepoint uprobe 
+Kernel PMU clues:
+[    0.174182] Performance Events: Haswell events, 16-deep LBR, full-width counters, Intel PMU driver.
+
+=== perf executable ===
+Actual executable: /usr/lib/linux-tools-6.8.0-151/perf
+perf version 6.8.12
+
+=== Event-by-event probes (not benchmark results) ===
+---- task-clock ----
+
+ Performance counter stats for 'python3 -c sum(i*i for i in range(3000000))':
+
+            214.93 msec task-clock:u                     #    0.992 CPUs utilized             
+
+       0.216604069 seconds time elapsed
+
+       0.211068000 seconds user
+       0.003982000 seconds sys
+
+
+exit code: 0
+---- context-switches ----
+
+ Performance counter stats for 'python3 -c import time; [time.sleep(.01) for _ in range(25)]':
+
+                 0      context-switches:u                                                    
+
+       0.276454676 seconds time elapsed
+
+       0.017994000 seconds user
+       0.004498000 seconds sys
+
+
+exit code: 0
+---- cycles ----
+
+ Performance counter stats for 'python3 -c sum(i*i for i in range(3000000))':
+
+         835152981      cycles:u                                                              
+
+       0.242550904 seconds time elapsed
+
+       0.232819000 seconds user
+       0.007892000 seconds sys
+
+
+exit code: 0
+---- instructions ----
+
+ Performance counter stats for 'python3 -c sum(i*i for i in range(3000000))':
+
+        2380329536      instructions:u                                                        
+
+       0.225547768 seconds time elapsed
+
+       0.220767000 seconds user
+       0.004013000 seconds sys
+
+
+exit code: 0
+---- cache-misses ----
+
+ Performance counter stats for 'python3 -c sum(i*i for i in range(3000000))':
+
+            161038      cache-misses:u                                                        
+
+       0.242465402 seconds time elapsed
+
+       0.237419000 seconds user
+       0.003956000 seconds sys
+
+
+exit code: 0
+---- all events together ----
+
+ Performance counter stats for 'python3 -c sum(i*i for i in range(3000000))':
+
+            218.54 msec task-clock:u                     #    0.992 CPUs utilized             
+                 0      context-switches:u               #    0.000 /sec                      
+         779101202      cycles:u                         #    3.565 GHz                       
+        2380326125      instructions:u                   #    3.06  insn per cycle            
+            140919      cache-misses:u                                                        
+
+       0.220374286 seconds time elapsed
+
+       0.215109000 seconds user
+       0.003983000 seconds sys
+
+
+exit code: 0
+IMPORTANT: context-switches:u = 0 is NOT a valid kernel context-switch count. 
+The sweep runner will use the internal getrusage fallback in that situation.

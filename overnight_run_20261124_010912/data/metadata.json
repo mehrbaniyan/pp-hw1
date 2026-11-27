@@ -1,0 +1,53 @@
+{
+  "started_local": "2026-11-24 01:19:31 +0330",
+  "mode": "FULL",
+  "H": 8,
+  "used_cpu_numbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "accessible_cpu_numbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cgroup_quota_cpus": null,
+  "cpu_mask": "0,1,2,3,4,5,6,7",
+  "predictions_sha256": "a453922c39c690c35f6575d8b9af8ea4778fdea1fa1f979d8270da73e3d00991",
+  "source_sha256": {
+    "src/benchmark.c": "cc70844b11174b8d54bd7a3dcbbd5cce21510f813ca637b2e1b311cf1d96f8b1",
+    "src/run_experiments.py": "0eb80d3a170bb87506ba1cede38708ca99f7ee1fe140157ac02f14c47dee493c",
+    "Makefile": "91d24dc43232d8dc079d76eb74bae04f9ffadd1228479518b27df24cfa856e7a"
+  },
+  "perf_events": [
+    "task-clock",
+    "cycles",
+    "instructions",
+    "cache-misses"
+  ],
+  "perf_executable": "/usr/lib/linux-tools-6.8.0-151/perf",
+  "counter_source": "perf_plus_getrusage_context_switches",
+  "platform": "Linux",
+  "timeout_parallel_region_s": 60,
+  "run_notice": "FULL follows assignment settings; QUICK is testing only, not for report submission",
+  "placement_available": [
+    "same_socket",
+    "smt_siblings",
+    "unpinned"
+  ],
+  "placement_unavailable": [
+    "different_socket"
+  ],
+  "finished_local": "2026-11-24 01:48:13 +0330"
+}
