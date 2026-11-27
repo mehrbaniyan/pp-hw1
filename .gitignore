@@ -4,6 +4,7 @@
 /build/
 __pycache__/
 *.py[cod]
+~$*.doc*
 .venv/
 
 # Large deliverables, binary figures, and local submission/review archives (kept on disk, outside Git)

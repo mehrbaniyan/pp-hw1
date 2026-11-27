@@ -46,7 +46,7 @@ sweep-original:
 
 plots:
 	@DATA_TARGET="$(if $(SESSION),$(SESSION)/data,$(DATA_DIR))"; \
-	DEFAULT_OUT="$(if $(SESSION),$(SESSION)/figures,/tmp/hw1_plots)"; \
+	DEFAULT_OUT="$(if $(SESSION),$(SESSION)/figures,build/plots)"; \
 	OUT_TARGET="$(if $(OUT_DIR),$(OUT_DIR),$$DEFAULT_OUT)"; \
 	TABLE_TARGET="$(if $(SESSION),$(SESSION)/data,$$OUT_TARGET)"; \
 	python3 src/plot_results.py --data "$$DATA_TARGET" --out "$$OUT_TARGET" --table-out "$$TABLE_TARGET"
